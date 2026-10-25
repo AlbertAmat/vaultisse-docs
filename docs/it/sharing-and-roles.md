@@ -35,28 +35,33 @@ Ci sono quattro ruoli. Scegli il più basso che copra ciò di cui la persona ha 
 
 ## Ruoli in base ai gruppi SSO
 
-Se la tua organizzazione accede con il single sign-on (SSO) e chi gestisce il server di Vaultisse ha configurato la corrispondenza dei gruppi, puoi lasciare che siano i **gruppi della persona presso il provider di identità** a decidere il suo ruolo, invece di sceglierlo a mano. È comodo quando le stesse persone appartengono già a gruppi come `famiglia-utenti` o `biblioteca-admin`.
+> **Beta:** in `1.3.7-beta.1` questo funziona in modo diverso. Vedi [Provare una beta](./self-hosting/updating-and-backups#trying-a-beta).
 
-![L'elenco dei Membri: il ruolo di Joan Ferrer si basa sui gruppi SSO e compare come "Borrower · In base ai gruppi SSO"](/screenshots/vault-members-sso.png)
+Se la tua organizzazione accede con il single sign-on (SSO), puoi lasciare che siano i **gruppi del provider di identità** a decidere chi sta nella tua biblioteca e con quale ruolo, invece di invitare le persone una per una. È utile quando queste stesse persone appartengono già a gruppi come `family-users` o `library-admins`.
 
 1. Apri la finestra **Gestisci** della biblioteca, come in [Invitare persone](#invitare-persone).
-2. Nell'elenco dei **Membri**, apri il menu del ruolo della persona.
-3. Scegli **In base ai gruppi SSO** in fondo all'elenco.
+2. Trova **Aggiungi per gruppo SSO** e fai clic su **Aggiungi gruppo**.
+3. Scrivi il nome del gruppo esattamente come lo scrive il tuo provider di identità e scegli il ruolo che riceveranno i suoi membri.
+4. Aggiungi una riga per ogni gruppo e fai clic su **Salva**.
 
-![Il menu dei ruoli con l'opzione aggiuntiva In base ai gruppi SSO](/screenshots/vault-member-role-picker.png)
+La sezione compare solo quando l'SSO è attivo sul server, e solo per un **Admin**.
 
-Da quel momento, ogni volta che la persona accede con SSO, il suo ruolo in questa biblioteca viene impostato sul ruolo più alto a cui corrispondono i suoi gruppi, e una richiesta in sospeso viene accettata contemporaneamente. La riga del membro mostra il ruolo attuale seguito da **In base ai gruppi SSO**.
+Da quel momento, ogni volta che qualcuno accede con SSO:
+
+- Se uno dei suoi gruppi è nel tuo elenco, **entra nella biblioteca** con il ruolo di quel gruppo, senza invito. Se ne corrispondono diversi, riceve il ruolo più alto.
+- Se non ha più nessuno dei gruppi, viene **rimossa** al suo prossimo accesso.
+- Se ha ancora libri in prestito, diventa **Restricted** invece di essere rimossa. Un membro Restricted non può prendere, modificare né gestire nulla di nuovo, ma i suoi prestiti restano registrati e possono essere restituiti. Riottiene il suo ruolo se un gruppo torna.
+- L'elenco dei membri segna con **Gestito da SSO** chi è entrato tramite SSO.
 
 Da sapere:
 
-- L'opzione compare solo se il server ha configurato la corrispondenza dei gruppi **e** la persona ha effettuato l'accesso con SSO almeno una volta. Chi usa solo la password non la vede mai.
-- Non cambia nulla nel momento in cui la scegli. Il ruolo viene aggiornato al **prossimo** accesso SSO della persona.
-- Se nessuno dei suoi gruppi corrisponde a un ruolo, la persona mantiene quello che ha. Nessuno viene rimosso o retrocesso per l'assenza di un gruppo.
-- Per riprendere il controllo, scegli un ruolo normale dal menu. Quel membro torna a essere gestito a mano.
-- Ogni biblioteca lo decide per singolo membro, quindi la stessa persona può essere impostata a mano in una biblioteca e dai gruppi SSO in un'altra. La sua biblioteca personale non viene mai toccata.
-- Un gruppo che corrisponde a **Borrower** non può essere applicato in una biblioteca con i [prestiti](./lending-and-returns) disattivati, e una biblioteca mantiene sempre almeno un Admin. In entrambi i casi quella modifica viene saltata.
+- **Le persone che hai aggiunto o approvato tu non vengono mai rimosse dall'SSO.** Se scegli un ruolo a mano per qualcuno aggiunto dall'SSO, diventa anche lui un membro manuale.
+- Una biblioteca **senza gruppi nell'elenco** è completamente manuale, come prima.
+- Ogni biblioteca ha il proprio elenco, quindi la stessa persona può stare in una biblioteca per un gruppo e in un'altra perché l'hai invitata. La sua biblioteca personale non viene mai toccata.
+- Le modifiche si applicano al **prossimo** accesso SSO della persona, non quando salvi.
+- Un gruppo associato a **Borrower** non si può salvare in una biblioteca con i [prestiti](./lending-and-returns) disattivati, e una biblioteca mantiene sempre almeno un Admin. Nel secondo caso la modifica viene saltata.
 
-> **Nota:** Quale gruppo dà quale ruolo lo configura chi installa Vaultisse. Vedi [Single sign-on](./self-hosting/single-sign-on) nella guida all'auto-hosting.
+> **Nota:** Quale provider e quale campo portano i gruppi lo decide chi installa Vaultisse. Vedi [Single sign-on](./self-hosting/single-sign-on) nella guida all'auto-hosting.
 
 ## Cosa vede un Borrower
 

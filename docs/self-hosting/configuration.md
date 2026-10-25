@@ -60,8 +60,9 @@ All of these are explained, step by step, on [Single sign-on](./single-sign-on).
 | `OIDC_REDIRECT_URI` | empty | Must be exactly `https://your-address/auth/oidc/callback`. |
 | `OIDC_SCOPES` | `openid profile email` | What to ask the provider for. |
 | `OIDC_BUTTON_LABEL` | `Sign in with SSO` | Text of the button on the sign-in page. |
-| `OIDC_GROUP_ROLES` | empty | Maps provider groups to vault roles. |
-| `OIDC_GROUPS_CLAIM` | `groups` | Name of the field that holds a person's groups. |
+| `OIDC_GROUPS_CLAIM` | `groups` | Name of the field that holds a person's groups. Which group opens which vault is set in each vault, not here. |
+| `OIDC_PERSONAL_VAULT` | `true` | Give a new SSO user a library of their own on first sign-in. Set to `false` so they see only the vaults their groups give them. |
+| `SSO_ONLY` | `false` | Turn off password sign-in and registration, so SSO is the only way in. Ignored unless SSO is on. |
 
 SSO is on only when the first four are all set.
 

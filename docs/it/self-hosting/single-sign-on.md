@@ -2,7 +2,7 @@
 
 Vaultisse permette alle persone di accedere con un account che hanno già nella tua organizzazione, tramite **OpenID Connect (OIDC)**. Funziona con Authentik, Keycloak, Authelia e qualsiasi altro provider che parli OIDC. Gli esempi qui sotto usano Authentik.
 
-L'accesso con password continua a funzionare accanto all'SSO. Quando l'SSO è attivo, la pagina di accesso mostra un pulsante in più:
+L'accesso con password continua a funzionare accanto all'SSO, a meno che tu non attivi la [modalità solo SSO](#5-sso-only-mode). Quando l'SSO è attivo, la pagina di accesso mostra un pulsante in più:
 
 ![La pagina di accesso con un pulsante "Sign in with SSO" sopra i campi nome utente e password](/screenshots/login-sso.png)
 
@@ -47,36 +47,55 @@ docker compose up -d
 
 Ricarica la pagina di accesso: il pulsante dovrebbe esserci. Per cambiarne il testo, imposta `OIDC_BUTTON_LABEL`. Se lavori dietro un proxy, serve `TRUST_PROXY=true` come sempre, vedi [Reverse proxy e HTTPS](./reverse-proxy).
 
-## 3. Ruoli dai gruppi (opzionale) {#3-roles-from-groups-optional}
+## 3. Accesso alla biblioteca tramite gruppi (opzionale) {#3-roles-from-groups-optional}
 
-Di base, l'SSO decide solo **chi può accedere**. Ciò che ogni persona può fare in una biblioteca condivisa lo imposta un amministratore della biblioteca nell'elenco dei membri, vedi [Condividere una biblioteca e ruoli](../sharing-and-roles).
+> **Beta:** questa parte è nuova in `1.3.7-beta.1`. Vedi [Provare una beta](./updating-and-backups#trying-a-beta).
 
-Se le tue persone appartengono già a dei gruppi presso il provider, puoi lasciare che siano quei gruppi a decidere il ruolo. Per prima cosa dì a Vaultisse quale gruppo significa quale ruolo, in `.env`:
+Di base l'SSO decide solo **chi può accedere**. Poi ogni persona viene invitata a mano alle biblioteche condivise, vedi [Condividere una biblioteca e ruoli](../sharing-and-roles).
+
+Se le tue persone appartengono già a dei gruppi presso il provider, puoi lasciare che siano quei gruppi a decidere **chi sta in quale biblioteca**, e con quale ruolo. Non serve invitare nessuno uno per uno: se sei nel gruppo, sei nella biblioteca, e se esci dal gruppo, perdi l'accesso.
+
+**Sul server** può servire impostare una sola cosa: il nome del campo che porta i gruppi. Per impostazione predefinita è `groups`, e Authentik lo include con l'ambito `profile`. Se il tuo provider usa un altro nome, imposta `OIDC_GROUPS_CLAIM`.
+
+**In ogni biblioteca**, un amministratore elenca i gruppi che hanno accesso. Apri la finestra **Gestisci** della biblioteca, trova **Aggiungi per gruppo SSO**, aggiungi una riga per gruppo con il nome del gruppo esattamente come lo scrive il provider, scegli il ruolo e fai clic su **Salva**:
+
+| Gruppo SSO | Ruolo |
+|---|---|
+| `family-users` | Normal |
+| `library-admins` | Admin |
+
+Come funziona, a ogni accesso con SSO:
+
+- La persona viene aggiunta a **ogni biblioteca** in cui compare uno dei suoi gruppi, accettata subito, con il ruolo **più alto** tra i gruppi corrispondenti. Chi è sia in `family-users` sia in `library-admins` diventa amministratore.
+- Ogni biblioteca decide per sé. Ognuna elenca i propri gruppi, quindi una persona entra solo nelle biblioteche a cui associ i suoi gruppi, e lo stesso gruppo può avere ruoli diversi in biblioteche diverse.
+- Quando una persona non ha più alcun gruppo dell'elenco, viene **rimossa da quella biblioteca al suo prossimo accesso**. Finché non accede di nuovo non cambia nulla, perché i gruppi vengono letti all'accesso.
+- Se ha ancora **libri in prestito** da quella biblioteca, non viene rimossa. Diventa **Restricted**: non può prendere nulla di nuovo in prestito, ma i suoi prestiti restano registrati e possono essere restituiti. Quando restituisce tutto e accede di nuovo senza gruppo, viene rimossa. Se riottiene un gruppo, riottiene il suo ruolo.
+- **Le persone aggiunte a mano non vengono mai rimosse dall'SSO**, e nemmeno la biblioteca personale di nessuno. Se un amministratore sceglie un ruolo a mano per qualcuno aggiunto dall'SSO, anche quella persona diventa un membro manuale.
+- Una biblioteca **senza gruppi in elenco** resta completamente manuale.
+- Se il provider non invia alcun gruppo in un accesso (per esempio manca l'ambito `profile`), Vaultisse lascia intatto l'accesso di tutti per quell'accesso, così un provider configurato male non può svuotare le tue biblioteche.
+- Una biblioteca mantiene sempre un amministratore, e un gruppo non può dare il ruolo **Borrower** in una biblioteca con i prestiti disattivati. Quando una modifica violerebbe una regola, viene saltata e scritta nel registro del server. L'accesso funziona comunque.
+
+> **Se aggiorni dalla 1.3.6:** `OIDC_GROUP_ROLES` e l'opzione **In base ai gruppi SSO** non esistono più. Cancella `OIDC_GROUP_ROLES` dal tuo `.env` (viene ignorato) ed elenca i tuoi gruppi in ogni biblioteca. I membri che seguivano i gruppi SSO diventano normali membri manuali.
+
+## 4. Biblioteche personali (opzionale) {#4-personal-libraries}
+
+Per impostazione predefinita, una nuova persona che entra con SSO riceve una biblioteca propria al primo accesso, come qualsiasi nuovo account. Se vuoi che veda **solo** le biblioteche che le danno i suoi gruppi, disattivalo:
 
 ```ini
-OIDC_GROUP_ROLES=example-users=borrower,example-managers=normal,example-admins=admin
+OIDC_PERSONAL_VAULT=false
 ```
 
-È un elenco separato da virgole di `gruppo=ruolo`. I ruoli sono i quattro di Vaultisse: `readonly`, `borrower`, `normal` e `admin`. Un errore in questo elenco ferma il server all'avvio con un messaggio, invece di fallire in silenzio all'accesso.
+Questo riguarda solo chi accede con SSO per la prima volta dopo la modifica. Gli account esistenti mantengono la loro biblioteca.
 
-Vaultisse legge i gruppi da un campo del token di accesso, chiamato `groups` per impostazione predefinita. Se il tuo provider usa un altro nome, imposta `OIDC_GROUPS_CLAIM`. In Authentik i gruppi sono inclusi con l'ambito `profile`.
+## 5. Modalità solo SSO (opzionale) {#5-sso-only-mode}
 
-Poi, **per ogni membro**, un amministratore della biblioteca sceglie **In base ai gruppi SSO** invece di un ruolo fisso:
+Perché il provider sia l'unica fonte di verità su chi entra, chiudi del tutto la porta della password:
 
-![Il menu dei ruoli nell'elenco dei membri di una biblioteca, con "In base ai gruppi SSO" come ultima opzione](/screenshots/vault-member-role-picker.png)
+```ini
+SSO_ONLY=true
+```
 
-Come funziona:
-
-- A ogni accesso SSO, in ogni biblioteca in cui quella persona è impostata su **In base ai gruppi SSO**, ottiene il ruolo più alto tra i suoi gruppi. Una persona che è in `example-users` e in `example-admins` diventa admin.
-- Una richiesta in sospeso in quella biblioteca viene accettata contemporaneamente.
-- Se nessuno dei suoi gruppi è nell'elenco, mantiene il ruolo che ha già. Nessuno viene rimosso o retrocesso per l'assenza di un gruppo.
-- I membri impostati a mano e la biblioteca personale di ciascuno non vengono mai modificati.
-- L'opzione compare solo per chi ha effettuato l'accesso con SSO almeno una volta.
-- Una biblioteca mantiene sempre un admin, e `borrower` non può essere applicato in una biblioteca con i prestiti disattivati. Quando una modifica violerebbe una di queste regole, viene saltata e scritta nel registro del server. L'accesso funziona comunque.
-
-> **Nota:** Togliere qualcuno da un gruppo presso il provider non ne abbassa il ruolo da solo, perché un gruppo mancante non cambia nulla. Cambia il suo ruolo nella biblioteca, oppure spostalo in un gruppo di rango inferiore.
-
-L'elenco dei gruppi viene letto all'accesso, quindi una modifica presso il provider si applica la volta successiva che la persona accede.
+Con questa opzione attiva, l'accesso con password e la registrazione sono disattivati, e la pagina di accesso mostra solo il pulsante SSO. Viene ignorata se l'SSO non è configurato completamente, quindi un errore nei valori `OIDC_` non può lasciare tutti fuori. Ricordati di conservare un modo per raggiungere tu stesso il provider prima di attivarla.
 
 ## Risoluzione dei problemi {#troubleshooting}
 
@@ -84,6 +103,8 @@ L'elenco dei gruppi viene letto all'accesso, quindi una modifica presso il provi
 
 **L'accesso torna alla pagina di login con un errore.** Il messaggio è generico di proposito. Il motivo è nel registro: `docker compose logs app`. Le cause tipiche sono un URI di reindirizzamento non identico ai due capi, un segreto client sbagliato, un emittente senza la barra finale, o un account del provider senza indirizzo email.
 
-**I ruoli non vengono applicati.** Controlla, in ordine: `OIDC_GROUP_ROLES` è impostato e i nomi dei gruppi coincidono esattamente con quelli del provider, maiuscole incluse; la persona è impostata su **In base ai gruppi SSO** in quella biblioteca; il provider invia i gruppi (l'ambito `profile` in Authentik); e la persona ha effettuato di nuovo l'accesso dopo la modifica.
+**Nessuno viene aggiunto alla biblioteca.** Controlla, in ordine: il gruppo è in **Aggiungi per gruppo SSO** di quella biblioteca e il nome coincide esattamente con quello del provider, maiuscole incluse; il provider invia i gruppi (l'ambito `profile` in Authentik, e `OIDC_GROUPS_CLAIM` se hai rinominato il campo); e la persona ha effettuato di nuovo l'accesso dopo la modifica.
 
-**Voglio che le persone possano continuare a usare le password.** Non serve fare nulla, restano disponibili entrambe. Per chiudere l'iscrizione con password mantenendo l'SSO, imposta `REGISTRATION_ENABLED=false`.
+**L'accesso fallisce subito e il registro dice `invalid_request`.** In Authentik, apri il provider e controlla che consenta il flusso **Authorization Code**. Un provider senza alcun tipo di concessione consentito rifiuta tutti gli accessi.
+
+**Voglio che le persone possano continuare a usare le password.** Non serve fare nulla, restano disponibili entrambe. Per chiudere l'iscrizione con password mantenendo l'SSO, imposta `REGISTRATION_ENABLED=false`. Per chiudere del tutto le password, vedi la [modalità solo SSO](#5-sso-only-mode).

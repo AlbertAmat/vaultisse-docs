@@ -27,6 +27,16 @@ Releases are listed on the [Releases page](../releases) and on [GitHub](https://
 
 To go through several versions, you can jump straight to the newest one, the upgrade steps run in order.
 
+## Trying a beta
+
+A prerelease such as `1.3.7-beta.1` is published as its own image tag and is **never** `latest`. It is listed on the [Releases page](../releases) and marked as a prerelease on GitHub. To try it:
+
+1. **Back up first**, and ideally try it on a copy, not on the library you rely on. A beta may change the database in a way you cannot undo by going back to an older version. Restore the backup if you want to leave.
+2. Set `APP_TAG=1.3.7-beta.1` in `.env`.
+3. Run `docker compose pull` and `docker compose up -d`.
+
+To leave the beta, restore your backup and set `APP_TAG` to the version you came from. When the final release is out, change `APP_TAG` to it.
+
 ## Backing up
 
 Everything that matters is in the database. Two ways to protect it:

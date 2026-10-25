@@ -2,7 +2,7 @@
 
 Vaultisse can let people sign in with an account they already have at your organization, through **OpenID Connect (OIDC)**. This works with Authentik, Keycloak, Authelia and any other provider that speaks OIDC. The examples below use Authentik.
 
-Password sign-in keeps working next to it. When SSO is on, the sign-in page gains a button:
+Password sign-in keeps working next to it, unless you turn on [SSO-only mode](#_5-sso-only-mode-optional). When SSO is on, the sign-in page gains a button:
 
 ![The sign-in page with a "Sign in with SSO" button above the username and password fields](/screenshots/login-sso.png)
 
@@ -47,36 +47,55 @@ docker compose up -d
 
 Reload the sign-in page, the button should be there. To change its text, set `OIDC_BUTTON_LABEL`. If you run behind a proxy, `TRUST_PROXY=true` is needed as usual, see [Reverse proxy & HTTPS](./reverse-proxy).
 
-## 3. Roles from groups (optional)
+## 3. Vault access from groups (optional)
 
-Out of the box, SSO only decides **who can sign in**. What each person may do in a shared library is set by a vault administrator in the members list, see [Sharing a library & roles](../sharing-and-roles).
+> **Beta:** this part is new in `1.3.7-beta.1`. See [Trying a beta](./updating-and-backups#trying-a-beta).
 
-If your people already belong to groups at the provider, you can let those groups decide the role. First tell Vaultisse which group means which role, in `.env`:
+Out of the box, SSO only decides **who can sign in**. Everyone is then invited to shared vaults by hand, see [Sharing a library & roles](../sharing-and-roles).
+
+If your people already belong to groups at the provider, you can let those groups decide **who is in which vault**, and with which role. Nobody has to be invited one by one: if you are in the group, you are in the vault, and if you leave the group, you lose access.
+
+**On the server**, only one thing may need setting: the name of the field that carries the groups. It is `groups` by default, and Authentik includes it with the `profile` scope. If your provider uses another name, set `OIDC_GROUPS_CLAIM`.
+
+**In each vault**, an admin lists the groups that have access. Open the vault's **Manage** dialog, find **Add by SSO group**, add one line per group with the group's name exactly as the provider writes it, pick the role, and click **Save**:
+
+| SSO group | Role |
+|---|---|
+| `family-users` | Normal |
+| `library-admins` | Admin |
+
+How it works, at every SSO sign-in:
+
+- The person is added to **every vault** where one of their groups is listed, accepted at once, with the **highest** role among their matching groups. A person in both `family-users` and `library-admins` becomes an admin.
+- A vault decides for itself. Each vault lists its own groups, so a person only joins the vaults you map their groups to, and the same group can have different roles in different vaults.
+- When a person no longer has any listed group, they are **removed from that vault at their next sign-in**. Until they sign in again nothing changes, because the groups are read at sign-in.
+- If they still have **books on loan** from that vault, they are not removed. They become **Restricted**: they can't borrow anything new, but their loans stay on record and can be returned. When the loans are returned and they sign in again without a group, they are removed. If they get a group back, they get their role back.
+- **People added by hand are never removed by SSO**, and neither is anyone's personal library. If an admin picks a role by hand for someone SSO added, that person becomes a manual member too.
+- A vault with **no groups listed** stays fully manual.
+- If the provider sends no groups at all for a sign-in (for example the `profile` scope is missing), Vaultisse leaves everyone's access alone for that sign-in, so a misconfigured provider can't empty your vaults.
+- A vault always keeps one admin, and a group can't give the **Borrower** role in a vault with loans turned off. When a change would break a rule, it is skipped and written to the server log. The sign-in still works.
+
+> **Upgrading from 1.3.6:** `OIDC_GROUP_ROLES` and the **Based on SSO groups** option are gone. Delete `OIDC_GROUP_ROLES` from your `.env` (it is ignored), and list your groups in each vault instead. Members that were set to follow SSO groups become normal manual members.
+
+## 4. Personal libraries (optional)
+
+By default a new SSO user gets a library of their own on first sign-in, like any new account. If you want people to see **only** the vaults their groups give them, turn that off:
 
 ```ini
-OIDC_GROUP_ROLES=example-users=borrower,example-managers=normal,example-admins=admin
+OIDC_PERSONAL_VAULT=false
 ```
 
-This is a comma-separated list of `group=role`. The roles are the four Vaultisse roles: `readonly`, `borrower`, `normal` and `admin`. A mistake in this list stops the server at startup with a message, instead of failing quietly at sign-in.
+This only affects people who sign in with SSO for the first time after the change. Existing accounts keep their library.
 
-Vaultisse reads the groups from a field in the sign-in token, called `groups` by default. If your provider uses another name, set `OIDC_GROUPS_CLAIM`. In Authentik the groups are included with the `profile` scope.
+## 5. SSO-only mode (optional)
 
-Then, **per member**, a vault administrator picks **Based on SSO groups** instead of a fixed role:
+To make the provider the single source of truth for who gets in, close the password door completely:
 
-![The role menu in a vault's member list, with "Based on SSO groups" as the last option](/screenshots/vault-member-role-picker.png)
+```ini
+SSO_ONLY=true
+```
 
-How it works:
-
-- At each SSO sign-in, in every vault where that person is set to **Based on SSO groups**, they get the highest role among their groups. A person in both `example-users` and `example-admins` becomes an admin.
-- A pending request in that vault is accepted at the same time.
-- If none of their groups is in the list, they keep the role they already have. Nobody is removed or demoted because of a missing group.
-- Members who are set by hand, and everyone's personal library, are never changed.
-- The option only shows for people who have signed in with SSO at least once.
-- A vault always keeps one admin, and `borrower` cannot be applied in a vault with loans turned off. When a change would break one of these rules, it is skipped and written to the server log. The sign-in still works.
-
-> **Note:** Removing someone from a group at the provider does not lower their role by itself, because a missing group changes nothing. Change their role in the vault, or move them to a lower-ranked group.
-
-The group list is read at sign-in, so a change at the provider is applied the next time the person signs in.
+With this on, password sign-in and registration are off, and the sign-in page shows only the SSO button. It is ignored unless SSO is fully configured, so a mistake in the `OIDC_` values can't lock everybody out. Remember to keep one way to reach the provider yourself before you switch it on.
 
 ## Troubleshooting
 
@@ -84,6 +103,8 @@ The group list is read at sign-in, so a change at the provider is applied the ne
 
 **Sign-in returns to the login page with an error.** The message is intentionally generic. The reason is in the log: `docker compose logs app`. The usual causes are a redirect URI that is not identical at both ends, a wrong client secret, an issuer without its trailing slash, or a provider account with no email address.
 
-**Roles are not applied.** Check, in order: `OIDC_GROUP_ROLES` is set and the group names match the provider's exactly, including case; the person is set to **Based on SSO groups** in that vault; the provider sends the groups (the `profile` scope in Authentik); and the person signed in again after the change.
+**Nobody is added to the vault.** Check, in order: the group is listed in that vault's **Add by SSO group** and the name matches the provider's exactly, including case; the provider sends the groups (the `profile` scope in Authentik, and `OIDC_GROUPS_CLAIM` if you renamed the field); and the person signed in again after the change.
 
-**I want people to keep using passwords too.** Nothing to do, both stay available. To close password sign-up while keeping SSO, set `REGISTRATION_ENABLED=false`.
+**Sign-in fails right away, and the log says `invalid_request`.** In Authentik, open the provider and check that it allows the **Authorization Code** grant. A provider with no allowed grant types rejects every sign-in.
+
+**I want people to keep using passwords too.** Nothing to do, both stay available. To close password sign-up while keeping SSO, set `REGISTRATION_ENABLED=false`. To close passwords completely, see [SSO-only mode](#_5-sso-only-mode-optional).

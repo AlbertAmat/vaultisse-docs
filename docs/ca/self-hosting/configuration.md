@@ -60,8 +60,9 @@ Tot això s'explica pas a pas a [Inici de sessió únic](./single-sign-on).
 | `OIDC_REDIRECT_URI` | buit | Ha de ser exactament `https://la-vostra-adreca/auth/oidc/callback`. |
 | `OIDC_SCOPES` | `openid profile email` | Què demanar al proveïdor. |
 | `OIDC_BUTTON_LABEL` | `Sign in with SSO` | Text del botó de la pàgina d'inici de sessió. |
-| `OIDC_GROUP_ROLES` | buit | Associa els grups del proveïdor a rols de biblioteca. |
-| `OIDC_GROUPS_CLAIM` | `groups` | Nom del camp que conté els grups d'una persona. |
+| `OIDC_GROUPS_CLAIM` | `groups` | Nom del camp que conté els grups d'una persona. Quin grup obre quina biblioteca es defineix a cada biblioteca, no aquí. |
+| `OIDC_PERSONAL_VAULT` | `true` | Dona a una persona nova amb SSO una biblioteca pròpia en el primer inici de sessió. Poseu `false` perquè vegi només les biblioteques que li donen els seus grups. |
+| `SSO_ONLY` | `false` | Desactiva l'inici de sessió amb contrasenya i el registre, perquè l'SSO sigui l'única via. S'ignora si l'SSO no està activat. |
 
 L'SSO només és actiu quan els quatre primers estan definits.
 

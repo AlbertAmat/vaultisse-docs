@@ -2,7 +2,7 @@
 
 Vaultisse permet que la gent iniciï sessió amb un compte que ja té a la vostra organització, mitjançant **OpenID Connect (OIDC)**. Funciona amb Authentik, Keycloak, Authelia i qualsevol altre proveïdor que parli OIDC. Els exemples de sota fan servir Authentik.
 
-La contrasenya continua funcionant al costat de l'SSO. Quan l'SSO està activat, la pàgina d'inici de sessió mostra un botó més:
+La contrasenya continua funcionant al costat de l'SSO, tret que activeu el [mode només SSO](#5-sso-only-mode). Quan l'SSO està activat, la pàgina d'inici de sessió mostra un botó més:
 
 ![La pàgina d'inici de sessió amb un botó "Sign in with SSO" sobre els camps d'usuari i contrasenya](/screenshots/login-sso.png)
 
@@ -47,36 +47,55 @@ docker compose up -d
 
 Torneu a carregar la pàgina d'inici de sessió: el botó hi hauria de ser. Per canviar-ne el text, definiu `OIDC_BUTTON_LABEL`. Si treballeu darrere d'un intermediari, cal `TRUST_PROXY=true` com sempre, consulteu [Servidor intermediari invers i HTTPS](./reverse-proxy).
 
-## 3. Rols a partir de grups (opcional) {#3-roles-from-groups-optional}
+## 3. Accés a la biblioteca segons grups (opcional) {#3-roles-from-groups-optional}
 
-De sèrie, l'SSO només decideix **qui pot iniciar sessió**. El que cada persona pot fer en una biblioteca compartida ho fixa un administrador de la biblioteca a la llista de membres, consulteu [Compartir una biblioteca i rols](../sharing-and-roles).
+> **Beta:** aquesta part és nova a `1.3.7-beta.1`. Consulteu [Provar una beta](./updating-and-backups#trying-a-beta).
 
-Si la vostra gent ja pertany a grups al proveïdor, podeu deixar que aquests grups decideixin el rol. Primer digueu a Vaultisse quin grup vol dir quin rol, a `.env`:
+D'entrada, l'SSO només decideix **qui pot iniciar sessió**. Després, cada persona és convidada a mà a les biblioteques compartides, consulteu [Compartir una biblioteca i rols](../sharing-and-roles).
+
+Si la vostra gent ja pertany a grups al proveïdor, podeu deixar que aquests grups decideixin **qui és a quina biblioteca**, i amb quin rol. No cal convidar ningú una per una: si sou al grup, sou a la biblioteca, i si deixeu el grup, perdeu l'accés.
+
+**Al servidor**, només cal definir una cosa, i potser ni això: el nom del camp que porta els grups. Per defecte és `groups`, i Authentik l'inclou amb l'àmbit `profile`. Si el vostre proveïdor fa servir un altre nom, definiu `OIDC_GROUPS_CLAIM`.
+
+**A cada biblioteca**, un administrador llista els grups que hi tenen accés. Obriu el diàleg **Gestiona** de la biblioteca, cerqueu **Afegeix per grup SSO**, afegiu una línia per grup amb el nom del grup tal com l'escriu el proveïdor, trieu el rol i feu clic a **Desa**:
+
+| Grup SSO | Rol |
+|---|---|
+| `family-users` | Normal |
+| `library-admins` | Admin |
+
+Com funciona, a cada inici de sessió amb SSO:
+
+- La persona s'afegeix a **totes les biblioteques** on aparegui un dels seus grups, acceptada a l'instant, amb el rol **més alt** entre els grups que coincideixen. Qui és a `family-users` i a `library-admins` esdevé administrador.
+- Cada biblioteca decideix per ella mateixa. Cadascuna llista els seus propis grups, de manera que una persona només entra a les biblioteques a les quals associeu els seus grups, i el mateix grup pot tenir rols diferents a biblioteques diferents.
+- Quan una persona ja no té cap grup de la llista, és **eliminada d'aquesta biblioteca en el seu proper inici de sessió**. Fins que no torni a iniciar sessió no canvia res, perquè els grups es llegeixen en iniciar sessió.
+- Si encara té **llibres en préstec** d'aquesta biblioteca, no és eliminada. Passa a ser **Restricted**: no pot agafar res de nou en préstec, però els seus préstecs continuen registrats i es poden retornar. Quan ho retorni tot i torni a iniciar sessió sense grup, és eliminada. Si recupera un grup, recupera el seu rol.
+- **Les persones afegides a mà mai no les elimina l'SSO**, ni tampoc la biblioteca personal de ningú. Si un administrador tria un rol a mà per a algú que ha afegit l'SSO, aquesta persona passa a ser també un membre manual.
+- Una biblioteca **sense grups a la llista** continua sent totalment manual.
+- Si el proveïdor no envia cap grup en un inici de sessió (per exemple, falta l'àmbit `profile`), Vaultisse deixa intacte l'accés de tothom en aquell inici de sessió, perquè un proveïdor mal configurat no pugui buidar les vostres biblioteques.
+- Una biblioteca sempre conserva un administrador, i un grup no pot donar el rol **Borrower** en una biblioteca amb els préstecs desactivats. Quan un canvi trencaria una regla, s'omet i s'escriu al registre del servidor. L'inici de sessió funciona igualment.
+
+> **Si actualitzeu des de la 1.3.6:** `OIDC_GROUP_ROLES` i l'opció **Segons els grups SSO** ja no existeixen. Esborreu `OIDC_GROUP_ROLES` del vostre `.env` (s'ignora) i llisteu els vostres grups a cada biblioteca. Els membres que seguien els grups SSO passen a ser membres manuals normals.
+
+## 4. Biblioteques personals (opcional) {#4-personal-libraries}
+
+Per defecte, una persona nova que entra amb SSO rep una biblioteca pròpia en el primer inici de sessió, com qualsevol compte nou. Si voleu que vegi **només** les biblioteques que li donen els seus grups, desactiveu-ho:
 
 ```ini
-OIDC_GROUP_ROLES=example-users=borrower,example-managers=normal,example-admins=admin
+OIDC_PERSONAL_VAULT=false
 ```
 
-És una llista separada per comes de `grup=rol`. Els rols són els quatre de Vaultisse: `readonly`, `borrower`, `normal` i `admin`. Un error en aquesta llista atura el servidor en arrencar amb un missatge, en lloc de fallar en silenci en iniciar sessió.
+Això només afecta qui inicia sessió amb SSO per primera vegada després del canvi. Els comptes existents conserven la seva biblioteca.
 
-Vaultisse llegeix els grups d'un camp del token d'inici de sessió, anomenat `groups` per defecte. Si el vostre proveïdor fa servir un altre nom, definiu `OIDC_GROUPS_CLAIM`. A Authentik els grups s'inclouen amb l'àmbit `profile`.
+## 5. Mode només SSO (opcional) {#5-sso-only-mode}
 
-Després, **per membre**, un administrador de la biblioteca tria **Segons els grups SSO** en lloc d'un rol fix:
+Perquè el proveïdor sigui l'única font de veritat sobre qui entra, tanqueu del tot la porta de la contrasenya:
 
-![El menú de rols a la llista de membres d'una biblioteca, amb "Segons els grups SSO" com a darrera opció](/screenshots/vault-member-role-picker.png)
+```ini
+SSO_ONLY=true
+```
 
-Com funciona:
-
-- En cada inici de sessió SSO, en cada biblioteca on aquesta persona estigui en **Segons els grups SSO**, rep el rol més alt entre els seus grups. Una persona que és a `example-users` i a `example-admins` passa a ser admin.
-- Una sol·licitud pendent en aquesta biblioteca s'accepta alhora.
-- Si cap dels seus grups és a la llista, conserva el rol que ja té. Ningú no és expulsat ni rebaixat per no tenir un grup.
-- Els membres fixats a mà i la biblioteca personal de cada persona no es modifiquen mai.
-- L'opció només apareix per a qui ha iniciat sessió amb SSO almenys un cop.
-- Una biblioteca sempre conserva un admin, i `borrower` no es pot aplicar en una biblioteca amb els préstecs desactivats. Quan un canvi trencaria una d'aquestes regles, s'omet i s'escriu al registre del servidor. L'inici de sessió continua funcionant.
-
-> **Nota:** Treure algú d'un grup al proveïdor no li baixa el rol per si sol, perquè un grup que falta no canvia res. Canvieu-li el rol a la biblioteca, o passeu-lo a un grup de rang inferior.
-
-La llista de grups es llegeix en iniciar sessió, així que un canvi al proveïdor s'aplica la propera vegada que la persona iniciï sessió.
+Amb això activat, l'inici de sessió amb contrasenya i el registre queden desactivats, i la pàgina d'accés mostra només el botó d'SSO. S'ignora si l'SSO no està completament configurat, de manera que un error als valors `OIDC_` no pot deixar tothom fora. Recordeu de conservar una manera d'arribar vosaltres mateixos al proveïdor abans d'activar-lo.
 
 ## Resolució de problemes {#troubleshooting}
 
@@ -84,6 +103,8 @@ La llista de grups es llegeix en iniciar sessió, així que un canvi al proveïd
 
 **L'inici de sessió torna a la pàgina d'accés amb un error.** El missatge és genèric a propòsit. El motiu és al registre: `docker compose logs app`. Les causes habituals són una URI de redirecció que no és idèntica en tots dos extrems, un secret de client erroni, un emissor sense la barra final, o un compte del proveïdor sense adreça de correu.
 
-**Els rols no s'apliquen.** Comproveu, per ordre: `OIDC_GROUP_ROLES` està definit i els noms de grup coincideixen exactament amb els del proveïdor, majúscules incloses; la persona està en **Segons els grups SSO** en aquella biblioteca; el proveïdor envia els grups (l'àmbit `profile` a Authentik); i la persona va tornar a iniciar sessió després del canvi.
+**No s'afegeix ningú a la biblioteca.** Comproveu, per ordre: el grup és a **Afegeix per grup SSO** d'aquella biblioteca i el nom coincideix exactament amb el del proveïdor, majúscules incloses; el proveïdor envia els grups (l'àmbit `profile` a Authentik, i `OIDC_GROUPS_CLAIM` si heu canviat el nom del camp); i la persona va tornar a iniciar sessió després del canvi.
 
-**Vull que la gent pugui continuar fent servir contrasenyes.** No cal fer res, totes dues continuen disponibles. Per tancar l'alta amb contrasenya mantenint l'SSO, definiu `REGISTRATION_ENABLED=false`.
+**L'inici de sessió falla a l'instant i el registre diu `invalid_request`.** A Authentik, obriu el proveïdor i comproveu que permet el flux **Authorization Code**. Un proveïdor sense cap tipus de concessió permès rebutja tots els inicis de sessió.
+
+**Vull que la gent pugui continuar fent servir contrasenyes.** No cal fer res, totes dues continuen disponibles. Per tancar l'alta amb contrasenya mantenint l'SSO, definiu `REGISTRATION_ENABLED=false`. Per tancar les contrasenyes del tot, consulteu el [mode només SSO](#5-sso-only-mode).

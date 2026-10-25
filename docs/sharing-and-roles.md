@@ -14,7 +14,7 @@ A **vault** is a library that more than one person can use. Every account starts
 
 ## Roles
 
-There are four roles. Pick the lowest one that does the job.
+There are four roles you choose from. Pick the lowest one that does the job. A fifth, **Restricted**, is explained under [Roles from SSO groups](#roles-from-sso-groups).
 
 ![A grid showing which of the six abilities each role has](/diagrams/roles-matrix-en.svg)
 
@@ -35,28 +35,33 @@ There are four roles. Pick the lowest one that does the job.
 
 ## Roles from SSO groups
 
-If your organization signs people in with single sign-on (SSO), and whoever runs the Vaultisse server has set up the group mapping, you can let a person's **groups at the identity provider** decide their role, instead of picking it by hand. This is handy when the same people already belong to groups such as `family-users` or `library-admins`.
+> **Beta:** this works differently in `1.3.7-beta.1`. See [Trying a beta](./self-hosting/updating-and-backups#trying-a-beta).
 
-![The Members list: Joan Ferrer's role is based on SSO groups, shown as "Borrower · Based on SSO groups"](/screenshots/vault-members-sso.png)
+If your organization signs people in with single sign-on (SSO), you can let the **groups at the identity provider** decide who is in your vault and with which role, instead of inviting people one by one. This is handy when the same people already belong to groups such as `family-users` or `library-admins`.
 
 1. Open the vault's **Manage** dialog, as in [Inviting people](#inviting-people).
-2. In the **Members** list, open the role menu of the person.
-3. Choose **Based on SSO groups** at the end of the list.
+2. Find **Add by SSO group** and click **Add group**.
+3. Type the group's name exactly as your identity provider writes it, and choose the role its members get.
+4. Add a line for each group, then click **Save**.
 
-![The role menu with the extra option Based on SSO groups](/screenshots/vault-member-role-picker.png)
+The section is only there when SSO is turned on for the server, and only for an **Admin**.
 
-From then on, every time that person signs in with SSO, their role in this vault is set to the highest role their groups map to, and a pending request is accepted at the same time. The member's line shows their current role followed by **Based on SSO groups**.
+From then on, every time someone signs in with SSO:
+
+- If one of their groups is in your list, they **join the vault** with the role of that group, with no invitation. If several of their groups match, they get the highest role.
+- If they no longer have any of the groups, they are **removed** at their next sign-in.
+- If they still have books on loan, they become **Restricted** instead of being removed. A Restricted member can't borrow, edit or manage anything new, but their loans stay on record and can be returned. They go back to their role if a group comes back.
+- The member list marks people who came in through SSO with **Managed by SSO**.
 
 A few things to know:
 
-- The option only appears when the server has the group mapping configured **and** the person has signed in with SSO at least once. A member who only uses a password never sees it.
-- Nothing changes at the moment you choose it. The role is updated at the person's **next** SSO login.
-- If none of the person's groups is mapped to a role, they simply keep the role they have. Nobody is removed or demoted because of a missing group.
-- To take back control, choose any normal role from the menu. That member is then managed by hand again.
-- Each vault decides this per member, so the same person can be set by hand in one vault and by SSO groups in another. Their personal vault is never touched.
-- A group that maps to **Borrower** can't be applied in a vault that has [loans](./lending-and-returns) turned off, and a vault always keeps at least one Admin. In both cases that change is skipped.
+- **People you added or approved yourself are never removed by SSO.** If you choose a role by hand for someone SSO added, they become a manual member too.
+- A vault with **no groups in the list** is fully manual, as before.
+- Each vault has its own list, so the same person can be in one vault because of a group and in another because you invited them. Their personal vault is never touched.
+- Changes are applied at the person's **next** SSO sign-in, not when you save.
+- A group that maps to **Borrower** can't be saved in a vault that has [loans](./lending-and-returns) turned off, and a vault always keeps at least one Admin. In the second case the change is skipped.
 
-> **Note:** Which group gives which role is configured by the person who installs Vaultisse. See [Single sign-on](./self-hosting/single-sign-on) in the self-hosting guide.
+> **Note:** Which provider and which field carry the groups is set by the person who installs Vaultisse. See [Single sign-on](./self-hosting/single-sign-on) in the self-hosting guide.
 
 ## What a Borrower sees
 

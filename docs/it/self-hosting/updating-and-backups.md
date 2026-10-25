@@ -27,6 +27,16 @@ Le versioni sono elencate nella [pagina delle versioni](/releases) e su [GitHub]
 
 Per passare attraverso più versioni puoi saltare direttamente alla più recente: i passaggi di aggiornamento vengono eseguiti in ordine.
 
+## Provare una beta {#trying-a-beta}
+
+Una versione preliminare come `1.3.7-beta.1` viene pubblicata con una propria etichetta di immagine e **non è mai** `latest`. Compare nella [pagina delle versioni](/releases) ed è segnata come prerelease su GitHub. Per provarla:
+
+1. **Fai prima un backup**, e se possibile prova su una copia e non sulla biblioteca da cui dipendi. Una beta può cambiare il database in un modo che non si annulla tornando a una versione precedente. Ripristina il backup se vuoi uscirne.
+2. Imposta `APP_TAG=1.3.7-beta.1` in `.env`.
+3. Esegui `docker compose pull` e `docker compose up -d`.
+
+Per uscire dalla beta, ripristina il tuo backup e rimetti `APP_TAG` alla versione da cui venivi. Quando esce la versione finale, cambia `APP_TAG` con quella.
+
 ## Fare il backup {#backing-up}
 
 Tutto ciò che conta è nel database. Due modi per proteggerlo:

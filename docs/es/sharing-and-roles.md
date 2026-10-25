@@ -35,28 +35,33 @@ Hay cuatro roles. Elige el más bajo que cubra lo que la persona necesita.
 
 ## Roles según los grupos SSO
 
-Si tu organización inicia sesión con inicio de sesión único (SSO) y quien administra el servidor de Vaultisse ha configurado la correspondencia de grupos, puedes dejar que los **grupos de la persona en el proveedor de identidad** decidan su rol, en lugar de elegirlo a mano. Es útil cuando esas personas ya pertenecen a grupos como `familia-usuarios` o `biblioteca-admins`.
+> **Beta:** en `1.3.7-beta.1` esto funciona de otra manera. Consulta [Probar una beta](./self-hosting/updating-and-backups#trying-a-beta).
 
-![La lista de Miembros: el rol de Joan Ferrer se basa en los grupos SSO, y aparece como "Borrower · Según los grupos SSO"](/screenshots/vault-members-sso.png)
+Si tu organización inicia sesión con inicio de sesión único (SSO), puedes dejar que los **grupos del proveedor de identidad** decidan quién está en tu biblioteca y con qué rol, en lugar de invitar a las personas una a una. Es útil cuando esas mismas personas ya pertenecen a grupos como `family-users` o `library-admins`.
 
 1. Abre el diálogo **Gestionar** de la biblioteca, como en [Invitar a personas](#invitar-a-personas).
-2. En la lista de **Miembros**, abre el menú de rol de la persona.
-3. Elige **Según los grupos SSO** al final de la lista.
+2. Busca **Añadir por grupo SSO** y pulsa **Añadir grupo**.
+3. Escribe el nombre del grupo tal como lo escribe tu proveedor de identidad y elige el rol que recibirán sus miembros.
+4. Añade una línea por cada grupo y pulsa **Guardar**.
 
-![El menú de roles con la opción adicional Según los grupos SSO](/screenshots/vault-member-role-picker.png)
+La sección solo aparece cuando el SSO está activado en el servidor, y solo para un **Admin**.
 
-A partir de ese momento, cada vez que la persona inicie sesión con SSO, su rol en esta biblioteca se ajusta al rol más alto que le correspondan sus grupos, y una solicitud pendiente se acepta a la vez. La línea del miembro muestra su rol actual seguido de **Según los grupos SSO**.
+A partir de ahí, cada vez que alguien inicia sesión con SSO:
 
-Conviene saber que:
+- Si uno de sus grupos está en tu lista, **entra en la biblioteca** con el rol de ese grupo, sin invitación. Si coinciden varios grupos, recibe el rol más alto.
+- Si ya no tiene ninguno de los grupos, se le **quita** en su siguiente inicio de sesión.
+- Si aún tiene libros prestados, pasa a ser **Restricted** en lugar de quitársele. Un miembro Restricted no puede pedir, editar ni gestionar nada nuevo, pero sus préstamos siguen registrados y se pueden devolver. Recupera su rol si vuelve un grupo.
+- La lista de miembros marca con **Gestionado por SSO** a quienes entraron por SSO.
 
-- La opción solo aparece si el servidor tiene configurada la correspondencia de grupos **y** la persona ha iniciado sesión con SSO al menos una vez. Quien solo usa contraseña nunca la ve.
-- No cambia nada en el momento de elegirla. El rol se actualiza en el **próximo** inicio de sesión SSO de la persona.
-- Si ninguno de sus grupos corresponde a un rol, conserva el que tiene. Nadie es expulsado ni rebajado por no tener un grupo.
-- Para recuperar el control, elige cualquier rol normal del menú. Ese miembro vuelve a gestionarse a mano.
-- Cada biblioteca lo decide por miembro, así que una misma persona puede estar a mano en una biblioteca y por grupos SSO en otra. Su biblioteca personal nunca se toca.
-- Un grupo que corresponda a **Borrower** no se puede aplicar en una biblioteca con los [préstamos](./lending-and-returns) desactivados, y una biblioteca siempre conserva al menos un Admin. En ambos casos ese cambio se omite.
+Conviene saber:
 
-> **Nota:** Qué grupo da qué rol lo configura quien instala Vaultisse. Consulta [Inicio de sesión único](./self-hosting/single-sign-on) en la guía de autoalojamiento.
+- **Las personas que añadiste o aprobaste tú nunca las quita el SSO.** Si eliges un rol a mano para alguien que añadió el SSO, pasa a ser también un miembro manual.
+- Una biblioteca **sin grupos en la lista** es totalmente manual, como antes.
+- Cada biblioteca tiene su propia lista, así que la misma persona puede estar en una biblioteca por un grupo y en otra porque la invitaste. Su biblioteca personal nunca se toca.
+- Los cambios se aplican en el **siguiente** inicio de sesión con SSO de la persona, no al guardar.
+- Un grupo asociado a **Borrower** no se puede guardar en una biblioteca con los [préstamos](./lending-and-returns) desactivados, y una biblioteca siempre conserva al menos un Admin. En este segundo caso el cambio se omite.
+
+> **Nota:** Qué proveedor y qué campo llevan los grupos lo define quien instala Vaultisse. Consulta [Inicio de sesión único](./self-hosting/single-sign-on) en la guía de autoalojamiento.
 
 ## Qué ve un Borrower
 

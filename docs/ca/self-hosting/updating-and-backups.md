@@ -27,6 +27,16 @@ Les versions es llisten a la [pàgina de versions](/releases) i a [GitHub](https
 
 Per passar per diverses versions podeu saltar directament a la més recent; els passos d'actualització s'executen en ordre.
 
+## Provar una beta {#trying-a-beta}
+
+Una versió preliminar com `1.3.7-beta.1` es publica amb la seva pròpia etiqueta d'imatge i **mai** és `latest`. Apareix a la [pàgina de versions](/releases) i està marcada com a prerelease a GitHub. Per provar-la:
+
+1. **Feu abans una còpia de seguretat**, i si pot ser proveu amb una còpia i no amb la biblioteca de la qual depeneu. Una beta pot canviar la base de dades d'una manera que no es desfà tornant a una versió anterior. Restaureu la còpia si voleu sortir-ne.
+2. Definiu `APP_TAG=1.3.7-beta.1` a `.env`.
+3. Executeu `docker compose pull` i `docker compose up -d`.
+
+Per sortir de la beta, restaureu la vostra còpia i poseu `APP_TAG` a la versió de la qual veníeu. Quan surti la versió final, canvieu `APP_TAG` a aquesta.
+
 ## Còpies de seguretat {#backing-up}
 
 Tot el que és important és a la base de dades. Dues maneres de protegir-la:

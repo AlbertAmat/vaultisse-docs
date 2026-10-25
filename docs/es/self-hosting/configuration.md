@@ -60,8 +60,9 @@ Todo esto se explica paso a paso en [Inicio de sesión único](./single-sign-on)
 | `OIDC_REDIRECT_URI` | vacío | Debe ser exactamente `https://tu-direccion/auth/oidc/callback`. |
 | `OIDC_SCOPES` | `openid profile email` | Qué pedir al proveedor. |
 | `OIDC_BUTTON_LABEL` | `Sign in with SSO` | Texto del botón de la página de inicio de sesión. |
-| `OIDC_GROUP_ROLES` | vacío | Asocia los grupos del proveedor a roles de biblioteca. |
-| `OIDC_GROUPS_CLAIM` | `groups` | Nombre del campo que contiene los grupos de una persona. |
+| `OIDC_GROUPS_CLAIM` | `groups` | Nombre del campo que contiene los grupos de una persona. Qué grupo abre qué biblioteca se define en cada biblioteca, no aquí. |
+| `OIDC_PERSONAL_VAULT` | `true` | Da a una persona nueva con SSO una biblioteca propia en su primer inicio de sesión. Pon `false` para que vea solo las bibliotecas que le dan sus grupos. |
+| `SSO_ONLY` | `false` | Desactiva el inicio de sesión con contraseña y el registro, para que el SSO sea la única vía. Se ignora si el SSO no está activado. |
 
 El SSO solo está activo cuando están definidos los cuatro primeros.
 

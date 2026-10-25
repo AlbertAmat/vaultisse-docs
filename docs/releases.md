@@ -4,6 +4,40 @@ Everything that's shipped in Vaultisse, newest first. Vaultisse started life as 
 the rename happened during the [v1.1.0](#v1-1-0) release, and this page uses the current name
 throughout, even for changes that shipped before it.
 
+## v1.3.7-beta.1 — 2026-10-25 {#v1-3-7-beta-1}
+
+**Beta: access to a vault from SSO groups.** This is a test release for people who sign in with single sign-on.
+It is published as `1.3.7-beta.1` and is **not** `latest`, so nobody gets it by accident. To try it, set
+`APP_TAG=1.3.7-beta.1` in your `.env` and follow [Updating](./self-hosting/updating-and-backups#trying-a-beta).
+Please [report what you find](https://github.com/AlbertAmat/vaultisse/issues/29).
+
+The way SSO groups work is **redone**. Instead of one mapping on the server and a per-member option, each
+vault now lists the groups that have access to it. If you are in the group, you are in the vault. If you
+leave the group, you lose access at your next sign-in. See [Single sign-on](./self-hosting/single-sign-on#_3-vault-access-from-groups-optional)
+and [Sharing a library & roles](./sharing-and-roles#roles-from-sso-groups).
+
+- **The mapping lives in each vault.** In a vault's **Manage** dialog, an admin adds SSO groups under
+  **Add by SSO group** and picks the role each group gets, for example `family-users` → Normal and
+  `library-admins` → Admin. A person in several groups gets the highest role.
+- **Joining and leaving follow the groups.** At every SSO sign-in a person is added to each vault where one
+  of their groups is listed, with no invitation. When they no longer match, they are removed at their next sign-in.
+- **People with books on loan are not removed.** They become **Restricted**: they keep their loans, which are
+  still tracked and can be returned, but can't borrow anything new. They go back to their role if they get a group again.
+- **Hand-made members are safe.** People you added or approved yourself are never removed by SSO. Choosing a
+  role by hand for someone SSO added makes them a manual member too. A vault with no groups listed stays fully manual.
+- **A new role: Restricted.** It can't borrow, edit or manage anything. The server gives it only when someone
+  who still has loans loses their groups, but an admin can also set it by hand.
+- **Personal libraries become a setting.** `OIDC_PERSONAL_VAULT=false` stops new SSO users from getting a
+  library of their own, so they see only the vaults their groups give them. It is on by default, so nothing changes if you don't set it.
+- **SSO-only mode.** `SSO_ONLY=true` turns off password sign-in and registration, so the identity provider is the
+  only way in. It is off by default, and it is ignored unless SSO is fully configured, so a typo can't lock everyone out.
+- **Removed: `OIDC_GROUP_ROLES` and "Based on SSO groups".** The server-wide mapping and the per-member option
+  from [v1.3.6](#v1-3-6) are gone. Remove `OIDC_GROUP_ROLES` from your `.env`; it is now ignored. The groups
+  you need are set in each vault instead. `OIDC_GROUPS_CLAIM` is unchanged.
+- If your provider sends no groups at all, group access is left alone for that sign-in, so a misconfigured provider can't empty your vaults.
+- A change that would leave a vault with no admin, or make someone a borrower in a vault without loans, is skipped and logged. The sign-in still works.
+- The database upgrade (a table for the groups and the new role) is applied automatically on start.
+
 ## v1.3.6 — 2026-10-18 {#v1-3-6}
 
 **Roles from SSO groups, per member.** The group mapping that arrived in v1.3.5 is reworked so a vault
@@ -17,7 +51,7 @@ admin decides, member by member, whether a role follows the identity provider. S
 - **Works across vaults.** Each vault decides per member, and personal libraries are never touched.
 - **`OIDC_GROUP_VAULT_ID` is gone.** Only `OIDC_GROUP_ROLES` (and `OIDC_GROUPS_CLAIM`) remain. Remove
   `OIDC_GROUP_VAULT_ID` from your `.env`; members are no longer synced automatically, a vault admin
-  opts them in. See [Single sign-on](./self-hosting/single-sign-on#_3-roles-from-groups-optional).
+  opts them in. See [Single sign-on](./self-hosting/single-sign-on#_3-vault-access-from-groups-optional).
 - Group changes that would leave a vault without an admin, or make someone a borrower in a vault
   without loans, are skipped and logged, and the login still succeeds.
 - The database upgrade (a `role_source` column on vault members) is applied automatically on start.
