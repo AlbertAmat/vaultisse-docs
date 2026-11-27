@@ -18,13 +18,24 @@ On the book's page, every **available** copy in the Stocks table has a **Lend** 
 
 A copy that is out shows **Lent to** followed by the borrower's name, and a **Return** button that brings it back in one click. The buttons appear for people who can edit the catalog, in libraries with **Leasing** turned on.
 
-You can also lend from a [customer's row or by scanning their library card](./customers-and-groups#library-cards), or by editing the copy and setting its status to **On loan** (called *Booked* in earlier versions).
+You can also [lend from the Loans page](#lending-from-the-loans-page), from a [customer's row or by scanning their library card](./customers-and-groups#library-cards), or by editing the copy and setting its status to **On loan** (called *Booked* in earlier versions).
 
 While a copy is on loan, it shows up:
 
 - On the book's own page, in its status.
 - On the customer's expanded row, in their list of borrowed books.
 - In the **Books on loan** total on the [Dashboard](./dashboard).
+
+## Lending from the Loans page {#lending-from-the-loans-page}
+
+To hand out books without opening each one, click **Loan a book** on the **Loans** page.
+
+1. Under **Select a customer or scan their card**, type a name or scan the customer's [library card](./customers-and-groups#library-cards).
+2. Under **Search a book or scan its label**, search by title, ISBN or stock code, or scan the label. Only available copies are listed.
+3. Add as many copies as you need. Each one joins a list, where you can remove it again.
+4. Click **Lend**.
+
+If the server refuses a copy, it stays in the list so you can see which one it was. This dialog lends to customers; to lend to a vault member, use the **Lend** button on the book's page.
 
 ## Lending to a vault member
 

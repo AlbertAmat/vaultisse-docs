@@ -23,6 +23,7 @@ Everything you store lives in the database volume, so backing up and updating Va
 | Vaultisse on your own computer or home network only | [Installation](./installation), then stop there |
 | Vaultisse reachable from the internet | [Installation](./installation), then [Reverse proxy & HTTPS](./reverse-proxy) |
 | Every setting explained | [Configuration reference](./configuration) |
+| A web console to manage accounts and settings | [Admin portal](./admin-portal) |
 | Sign-in with Authentik, Keycloak or another identity provider | [Single sign-on](./single-sign-on) |
 | To upgrade or back up | [Updating & backups](./updating-and-backups) |
 | Something is not working | [Troubleshooting](./troubleshooting) |

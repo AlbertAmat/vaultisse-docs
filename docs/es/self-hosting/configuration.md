@@ -48,6 +48,8 @@ Con el archivo compose incluido, la aplicación siempre llega a la base de datos
 | `MAX_SESSION_AGE_DAYS` | `30` | Lo máximo que puede durar una sesión, incluso con actividad constante. Pasado ese tiempo hay que iniciar sesión de nuevo. |
 | `DEMO_MODE` | `false` | Deja la instancia en solo lectura para demostraciones públicas: solo funcionan el inicio de sesión y la consulta, y el SSO se desactiva. |
 
+Con el [portal de administración](./admin-portal), que es opcional, muchos de estos ajustes también se editan en el navegador, y lo que guardes allí tiene prioridad sobre `.env`.
+
 ## Correo {#email}
 
 El correo es opcional. Con `SMTP_HOST` y `SMTP_FROM` vacíos, Vaultisse no envía nada.

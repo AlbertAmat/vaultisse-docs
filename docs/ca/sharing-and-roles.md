@@ -73,6 +73,8 @@ Un Borrower té una versió de Vaultisse només de consulta:
 
 **No** veu les pàgines de Clients i Préstecs, els préstecs d'altres persones ni la cua d'impressió — i el servidor també rebutja aquestes peticions, no només s'amaguen els botons.
 
+**Els meus préstecs** s'amaga a qui pertany a una sola biblioteca i n'és l'únic membre, perquè no té a qui demanar llibres.
+
 ## Deixar un llibre a un membre de la biblioteca
 
 Un exemplar es pot deixar en préstec a dos tipus de prestatari:

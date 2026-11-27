@@ -48,6 +48,8 @@ Amb el fitxer compose inclòs, l'aplicació sempre arriba a la base de dades com
 | `MAX_SESSION_AGE_DAYS` | `30` | El màxim que pot durar una sessió, fins i tot amb activitat constant. Passat aquest temps cal tornar a iniciar sessió. |
 | `DEMO_MODE` | `false` | Deixa la instància en només lectura per a demostracions públiques: només funcionen l'inici de sessió i la consulta, i l'SSO es desactiva. |
 
+Amb el [portal d'administració](./admin-portal), que és opcional, molts d'aquests paràmetres també s'editen al navegador, i el que hi deseu té prioritat sobre `.env`.
+
 ## Correu {#email}
 
 El correu és opcional. Amb `SMTP_HOST` i `SMTP_FROM` buits, Vaultisse no envia res.

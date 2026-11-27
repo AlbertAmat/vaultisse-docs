@@ -26,6 +26,17 @@ Mentre una copia è in prestito, compare:
 - Nella riga espansa del cliente, nell'elenco dei libri in prestito.
 - Nel totale **Libri in prestito** sulla [Dashboard](./dashboard).
 
+## Prestare dalla pagina Prestiti {#prestare-dalla-pagina-prestiti}
+
+Per consegnare dei libri senza aprirli uno alla volta, clicca su **Presta un libro** nella pagina **Prestiti**.
+
+1. In **Seleziona un cliente o scansiona la sua tessera**, scrivi un nome o scansiona la [tessera](./customers-and-groups#tessere) del cliente.
+2. In **Cerca un libro o scansiona la sua etichetta**, cerca per titolo, ISBN o codice di stock, oppure scansiona l'etichetta. Compaiono solo le copie disponibili.
+3. Aggiungi tutte le copie che ti servono. Ognuna entra in un elenco, da cui puoi toglierla.
+4. Clicca su **Presta**.
+
+Se il server rifiuta una copia, resta nell'elenco così vedi qual è. Questa finestra presta ai clienti; per prestare a un membro della biblioteca, usa il pulsante **Presta** nella pagina del libro.
+
 ## Prestare a un membro della biblioteca
 
 Una copia può essere prestata anche a un **membro della biblioteca** — qualcuno di una biblioteca condivisa con il ruolo Borrower, Normal o Admin — invece che a un cliente. Clicca su **Presta** sulla copia e scegli la persona in **Prestato a**: l'elenco mostra insieme i tuoi clienti e i membri che possono prendere in prestito. Il membro la vedrà poi in **I miei prestiti**. Vedi [Condividere una biblioteca e ruoli](./sharing-and-roles#prestare-un-libro-a-un-membro-della-biblioteca).

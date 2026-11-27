@@ -73,6 +73,8 @@ Un Borrower ha una versione di Vaultisse di sola consultazione:
 
 **Non** vede le pagine Clienti e Prestiti, i prestiti di altre persone né la coda di stampa — e anche il server rifiuta quelle richieste, non solo i pulsanti sono nascosti.
 
+**I miei prestiti** è nascosta a chi appartiene a una sola biblioteca ed è il suo unico membro, perché non c'è nessuno da cui prendere in prestito.
+
 ## Prestare un libro a un membro della biblioteca
 
 Una copia può essere prestata a due tipi di richiedente:

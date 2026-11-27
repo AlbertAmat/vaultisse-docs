@@ -26,6 +26,17 @@ Mentre un exemplar està en préstec, apareix:
 - A la fila desplegada del client, a la llista de llibres en préstec.
 - Al total de **Llibres en préstec** del [Tauler de control](./dashboard).
 
+## Deixar des de la pàgina de Préstecs {#deixar-des-de-prestecs}
+
+Per lliurar llibres sense obrir-los un per un, fes clic a **Presta un llibre** a la pàgina de **Préstecs**.
+
+1. A **Selecciona un client o escaneja el seu carnet**, escriu un nom o escaneja el [carnet](./customers-and-groups#carnets) del client.
+2. A **Cerca un llibre o escaneja la seva etiqueta**, cerca per títol, ISBN o codi d'estoc, o escaneja l'etiqueta. Només hi surten els exemplars disponibles.
+3. Afegeix tots els exemplars que calgui. Cadascun entra en una llista, d'on el pots treure.
+4. Fes clic a **Presta**.
+
+Si el servidor rebutja un exemplar, es queda a la llista perquè vegis quin és. Aquest diàleg deixa llibres a clients; per deixar-ne a un membre de la biblioteca, fes servir el botó **Presta** de la pàgina del llibre.
+
 ## Deixar a un membre de la biblioteca
 
 Un exemplar també es pot deixar en préstec a un **membre de la biblioteca** — algú d'una biblioteca compartida amb el rol Borrower, Normal o Admin — en lloc de a un client. Fes clic a **Presta** a l'exemplar i tria la persona a **Prestat a**: la llista mostra junts els teus clients i els membres que poden agafar llibres. El membre el veurà aleshores a **Els meus préstecs**. Consulta [Compartir una biblioteca i rols](./sharing-and-roles#deixar-un-llibre-a-un-membre-de-la-biblioteca).

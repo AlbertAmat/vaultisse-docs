@@ -73,6 +73,8 @@ Un Borrower tiene una versión de Vaultisse de solo consulta:
 
 **No** ve las páginas de Clientes y Préstamos, los préstamos de otras personas ni la cola de impresión — y el servidor también rechaza esas peticiones, no solo se ocultan los botones.
 
+**Mis préstamos** se oculta a quien pertenece a una sola biblioteca y es su único miembro, porque no hay a quién pedir prestado.
+
 ## Prestar un libro a un miembro de la biblioteca
 
 Un ejemplar se puede prestar a dos tipos de prestatario:

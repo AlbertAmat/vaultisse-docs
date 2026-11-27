@@ -48,6 +48,8 @@ Con il file compose fornito l'app raggiunge sempre il database come `db` sulla p
 | `MAX_SESSION_AGE_DAYS` | `30` | Il massimo che un accesso può durare, anche con attività costante. Dopo questo tempo bisogna accedere di nuovo. |
 | `DEMO_MODE` | `false` | Rende l'istanza di sola lettura per demo pubbliche: funzionano solo accesso e consultazione, e l'SSO è disattivato. |
 
+Con il [portale di amministrazione](./admin-portal), facoltativo, molte di queste impostazioni si modificano anche dal browser, e ciò che salvi lì ha la precedenza su `.env`.
+
 ## Email {#email}
 
 L'email è facoltativa. Con `SMTP_HOST` e `SMTP_FROM` vuoti, Vaultisse non invia nulla.

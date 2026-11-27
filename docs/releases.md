@@ -4,16 +4,29 @@ Everything that's shipped in Vaultisse, newest first. Vaultisse started life as 
 the rename happened during the [v1.1.0](#v1-1-0) release, and this page uses the current name
 throughout, even for changes that shipped before it.
 
-## v1.3.9 — not released yet {#v1-3-9}
+## v1.3.9 — 2026-11-28 {#v1-3-9}
 
-**Email, library cards and easier lending.**
+**An admin portal, email, library cards and easier lending.** New [video tutorials](https://www.youtube.com/@Vaultisse/videos) are on YouTube.
+
+- **Admin portal (optional, off by default).** A separate web console, on its own port, for whoever runs the server: settings without editing `.env`, accounts and vaults, plans and quotas, announcements, security, logs and compliance records. It never shows what is inside a library. See [Admin portal](./self-hosting/admin-portal).
+- **Loan a book from the Loans page.** Pick the customer by name or library card, then add one or several copies by title, ISBN or label scan and lend them in one go. See [Lending from the Loans page](./lending-and-returns#lending-from-the-loans-page).
+- **My loans** is hidden for someone who is the only member of their only library.
 
 - **Email (optional).** With an SMTP server configured, new accounts verify their address before signing in, email changes are confirmed by the new address, and notifications are sent for account security and library join requests. See [Email](./self-hosting/configuration#email).
 - **Inactive account deletion (optional, off by default).** Accounts unused for a set number of days can be deleted, with an emailed warning first. See [Inactive accounts](./self-hosting/configuration#inactive-accounts).
 - **Lend and Return buttons** on each copy of a book. "Booked" is now called **On loan**, and "Booked by" is **Lent to**. See [Lending & returns](./lending-and-returns).
 - **Library cards** for customers, with photo, two custom fields, a background image and a barcode. Scan a card to see loans and history and to lend books. Public institutions can't store customer photos. See [Library cards](./customers-and-groups#library-cards).
 - **Unprinted labels.** The print queue can add every copy whose label was never printed. See [Printing labels](./printing-labels#labels-you-haven-t-printed-yet).
+- To use the admin portal on an existing install, also download the new `docker-compose.yml`, which publishes the admin port.
 - The database upgrade is applied automatically on start. **Back up first.** Existing copies all count as unprinted. If yours are already labelled, you can mark them with `UPDATE book_stocks SET label_printed_at = NOW() WHERE label_printed_at IS NULL;` (this affects every library on the server).
+
+## v1.3.8 — 2026-10-27 {#v1-3-8}
+
+**SSO group access, out of beta.**
+
+- Everything in [v1.3.7-beta.1](#v1-3-7-beta-1) is now part of a regular release. If you tried the beta, change `APP_TAG` from `1.3.7-beta.1` to the version you want.
+- **Fixed:** searching the library now finds books by author name.
+- **Docker is the way to run it.** The zip and PM2 deployment was removed.
 
 ## v1.3.7-beta.1 — 2026-10-25 {#v1-3-7-beta-1}
 

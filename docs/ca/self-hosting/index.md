@@ -23,6 +23,7 @@ Tot el que deseu viu al volum de la base de dades, de manera que les còpies de 
 | Vaultisse només al vostre ordinador o xarxa domèstica | [Instal·lació](./installation) i res més |
 | Vaultisse accessible des d'internet | [Instal·lació](./installation) i després [Servidor intermediari invers i HTTPS](./reverse-proxy) |
 | Tots els paràmetres explicats | [Referència de configuració](./configuration) |
+| Una consola web per gestionar comptes i paràmetres | [Portal d'administració](./admin-portal) |
 | Iniciar sessió amb Authentik, Keycloak o un altre proveïdor d'identitat | [Inici de sessió únic](./single-sign-on) |
 | Actualitzar o fer còpies de seguretat | [Actualitzacions i còpies de seguretat](./updating-and-backups) |
 | Alguna cosa no funciona | [Resolució de problemes](./troubleshooting) |

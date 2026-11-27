@@ -36,6 +36,7 @@ The footer at the bottom of every page links to Vaultisse's **Privacy Policy**, 
 
 ## Where to go next
 
+- Prefer to watch? The [Vaultisse YouTube channel](https://www.youtube.com/@Vaultisse/videos) has short videos on how to use the app.
 - New to the app? Start with [Adding books](./adding-books) to build your catalog.
 - Already have books in the system? See [Searching the library](./searching-the-library) and [Book details & stock](./book-details).
 - Setting up lending? Read [Customers & groups](./customers-and-groups) and [Lending & returns](./lending-and-returns).

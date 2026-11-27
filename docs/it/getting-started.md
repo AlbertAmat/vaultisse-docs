@@ -36,6 +36,7 @@ Il piè di pagina in fondo a ogni schermata rimanda all'**Informativa sulla priv
 
 ## Da dove cominciare
 
+- Preferisci guardare? Il [canale YouTube di Vaultisse](https://www.youtube.com/@Vaultisse/videos) ha brevi video su come usare l'app.
 - Sei nuovo nell'app? Inizia da [Aggiungere libri](./adding-books) per costruire il tuo catalogo.
 - Hai già dei libri nel sistema? Vedi [Cercare in biblioteca](./searching-the-library) e [Dettagli libro e copie](./book-details).
 - Vuoi impostare i prestiti? Leggi [Clienti e gruppi](./customers-and-groups) e [Prestiti e restituzioni](./lending-and-returns).

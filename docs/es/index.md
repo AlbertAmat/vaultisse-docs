@@ -16,6 +16,9 @@ hero:
       text: Abrir la aplicación
       link: https://vaultisse.com
     - theme: alt
+      text: Ver vídeos
+      link: https://www.youtube.com/@Vaultisse/videos
+    - theme: alt
       text: Ver en GitHub
       link: https://github.com/AlbertAmat/vaultisse
 

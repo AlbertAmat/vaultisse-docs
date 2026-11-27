@@ -48,6 +48,8 @@ With the supplied compose file the app always reaches the database as `db` on po
 | `MAX_SESSION_AGE_DAYS` | `30` | The longest a login can last, even with constant activity. After this people must sign in again. |
 | `DEMO_MODE` | `false` | Makes the instance read-only for public demos: only sign-in and browsing work, and SSO is switched off. |
 
+With the optional [admin portal](./admin-portal), many of these settings can also be edited in the browser, and what you save there takes priority over `.env`.
+
 ## Email {#email}
 
 Email is optional. With `SMTP_HOST` and `SMTP_FROM` empty, Vaultisse sends nothing.

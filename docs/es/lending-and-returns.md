@@ -26,6 +26,17 @@ Mientras un ejemplar está prestado, aparece:
 - En la fila expandida del cliente, en su lista de libros prestados.
 - En el total de **Libros prestados** del [Panel de control](./dashboard).
 
+## Prestar desde la página de Préstamos {#prestar-desde-prestamos}
+
+Para entregar libros sin abrirlos uno a uno, haz clic en **Prestar un libro** en la página de **Préstamos**.
+
+1. En **Selecciona un cliente o escanea su carnet**, escribe un nombre o escanea el [carné](./customers-and-groups#carnes) del cliente.
+2. En **Busca un libro o escanea su etiqueta**, busca por título, ISBN o código de stock, o escanea la etiqueta. Solo aparecen los ejemplares disponibles.
+3. Añade todos los ejemplares que necesites. Cada uno entra en una lista, de la que puedes quitarlo.
+4. Haz clic en **Prestar**.
+
+Si el servidor rechaza un ejemplar, se queda en la lista para que veas cuál es. Este diálogo presta a clientes; para prestar a un miembro de la biblioteca, usa el botón **Prestar** de la página del libro.
+
 ## Prestar a un miembro de la biblioteca
 
 Un ejemplar también se puede prestar a un **miembro de la biblioteca** — alguien de una biblioteca compartida con el rol Borrower, Normal o Admin — en lugar de a un cliente. Haz clic en **Prestar** en el ejemplar y elige a la persona en **Prestado a**: la lista muestra juntos a tus clientes y a los miembros que pueden pedir prestado. El miembro lo verá entonces en **Mis préstamos**. Consulta [Compartir una biblioteca y roles](./sharing-and-roles#prestar-un-libro-a-un-miembro-de-la-biblioteca).

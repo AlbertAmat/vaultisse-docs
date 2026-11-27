@@ -73,6 +73,8 @@ A Borrower gets a browse-only version of Vaultisse:
 
 They do **not** see the Customers and Loans pages, other people's loans, or the print queue — and the server refuses those requests too, not just the buttons.
 
+"My loans" is hidden for someone who belongs to a single library and is its only member, since there is nobody to borrow from.
+
 ## Lending a book to a vault member
 
 A copy can be lent to one of two kinds of borrower:

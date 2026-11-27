@@ -36,6 +36,7 @@ El pie de página de cada pantalla enlaza a la **Política de privacidad**, los 
 
 ## Por dónde seguir
 
+- ¿Prefieres verlo? El [canal de YouTube de Vaultisse](https://www.youtube.com/@Vaultisse/videos) tiene vídeos cortos sobre cómo usar la aplicación.
 - ¿Nuevo en la aplicación? Empieza por [Añadir libros](./adding-books) para crear tu catálogo.
 - ¿Ya tienes libros en el sistema? Consulta [Buscar en la biblioteca](./searching-the-library) y [Detalle del libro y stock](./book-details).
 - ¿Vas a configurar los préstamos? Lee [Clientes y grupos](./customers-and-groups) y [Préstamos y devoluciones](./lending-and-returns).

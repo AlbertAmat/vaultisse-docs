@@ -23,6 +23,7 @@ Tutto ciò che salvi vive nel volume del database, quindi backup e aggiornamenti
 | Vaultisse solo sul tuo computer o sulla rete di casa | [Installazione](./installation), e ti fermi lì |
 | Vaultisse raggiungibile da internet | [Installazione](./installation), poi [Reverse proxy e HTTPS](./reverse-proxy) |
 | Tutte le impostazioni spiegate | [Riferimento della configurazione](./configuration) |
+| Una console web per gestire account e impostazioni | [Portale di amministrazione](./admin-portal) |
 | Accedere con Authentik, Keycloak o un altro provider di identità | [Single sign-on](./single-sign-on) |
 | Aggiornare o fare un backup | [Aggiornamenti e backup](./updating-and-backups) |
 | Qualcosa non funziona | [Risoluzione dei problemi](./troubleshooting) |

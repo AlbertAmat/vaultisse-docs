@@ -3,6 +3,7 @@ import { defineConfig, type DefaultTheme } from "vitepress";
 const APP_URL = "https://vaultisse.com";
 const GITHUB_URL = "https://github.com/AlbertAmat/vaultisse";
 const SITE_HOSTNAME = "https://docs.vaultisse.com";
+const YOUTUBE_URL = "https://www.youtube.com/@Vaultisse/videos";
 
 function sidebarItems(items: [title: string, slug: string][]): DefaultTheme.SidebarItem[] {
     return items.map(([text, slug]) => ({ text, link: `/${slug}` }));
@@ -10,7 +11,8 @@ function sidebarItems(items: [title: string, slug: string][]): DefaultTheme.Side
 
 // Version, newest first - matches the `{#slug}` anchor on each heading in docs/releases.md.
 const RELEASES: [version: string, slug: string][] = [
-    ["v1.3.9 (unreleased)", "v1-3-9"],
+    ["v1.3.9", "v1-3-9"],
+    ["v1.3.8", "v1-3-8"],
     ["v1.3.7-beta.1", "v1-3-7-beta-1"],
     ["v1.3.6", "v1-3-6"],
     ["v1.3.5", "v1-3-5"],
@@ -43,6 +45,7 @@ const SELF_HOSTING_EN: [string, string][] = [
     ["Overview", "self-hosting/"],
     ["Installation", "self-hosting/installation"],
     ["Configuration reference", "self-hosting/configuration"],
+    ["Admin portal", "self-hosting/admin-portal"],
     ["Reverse proxy & HTTPS", "self-hosting/reverse-proxy"],
     ["Single sign-on", "self-hosting/single-sign-on"],
     ["Updating & backups", "self-hosting/updating-and-backups"],
@@ -69,6 +72,7 @@ const SELF_HOSTING_ES: [string, string][] = [
     ["Resumen", "self-hosting/"],
     ["Instalación", "self-hosting/installation"],
     ["Referencia de configuración", "self-hosting/configuration"],
+    ["Portal de administración", "self-hosting/admin-portal"],
     ["Proxy inverso y HTTPS", "self-hosting/reverse-proxy"],
     ["Inicio de sesión único", "self-hosting/single-sign-on"],
     ["Actualizaciones y copias de seguridad", "self-hosting/updating-and-backups"],
@@ -95,6 +99,7 @@ const SELF_HOSTING_CA: [string, string][] = [
     ["Resum", "self-hosting/"],
     ["Instal·lació", "self-hosting/installation"],
     ["Referència de configuració", "self-hosting/configuration"],
+    ["Portal d'administració", "self-hosting/admin-portal"],
     ["Servidor intermediari invers i HTTPS", "self-hosting/reverse-proxy"],
     ["Inici de sessió únic", "self-hosting/single-sign-on"],
     ["Actualitzacions i còpies de seguretat", "self-hosting/updating-and-backups"],
@@ -121,6 +126,7 @@ const SELF_HOSTING_IT: [string, string][] = [
     ["Panoramica", "self-hosting/"],
     ["Installazione", "self-hosting/installation"],
     ["Riferimento della configurazione", "self-hosting/configuration"],
+    ["Portale di amministrazione", "self-hosting/admin-portal"],
     ["Reverse proxy e HTTPS", "self-hosting/reverse-proxy"],
     ["Single sign-on", "self-hosting/single-sign-on"],
     ["Aggiornamenti e backup", "self-hosting/updating-and-backups"],
@@ -145,7 +151,10 @@ const SECTIONS_IT: [string, string][] = [
 
 const sharedThemeConfig: DefaultTheme.Config = {
     logo: "/favicon.svg",
-    socialLinks: [{ icon: "github", link: GITHUB_URL }],
+    socialLinks: [
+        { icon: "github", link: GITHUB_URL },
+        { icon: "youtube", link: YOUTUBE_URL, ariaLabel: "Vaultisse on YouTube" },
+    ],
     search: {
         provider: "local",
         options: {
@@ -198,6 +207,7 @@ export default defineConfig({
                     { text: "Guide", link: "/getting-started" },
                     { text: "Self-hosting", link: "/self-hosting/" },
                     { text: "Releases", link: "/releases" },
+                    { text: "Videos", link: YOUTUBE_URL },
                     { text: "Vaultisse app", link: APP_URL },
                 ],
                 sidebar: {
@@ -223,6 +233,7 @@ export default defineConfig({
                 nav: [
                     { text: "Guía", link: "/es/getting-started" },
                     { text: "Autoalojamiento", link: "/es/self-hosting/" },
+                    { text: "Vídeos", link: YOUTUBE_URL },
                     { text: "Aplicación Vaultisse", link: APP_URL },
                 ],
                 sidebar: {
@@ -247,6 +258,7 @@ export default defineConfig({
                 nav: [
                     { text: "Guia", link: "/ca/getting-started" },
                     { text: "Autoallotjament", link: "/ca/self-hosting/" },
+                    { text: "Vídeos", link: YOUTUBE_URL },
                     { text: "Aplicació Vaultisse", link: APP_URL },
                 ],
                 sidebar: {
@@ -271,6 +283,7 @@ export default defineConfig({
                 nav: [
                     { text: "Guida", link: "/it/getting-started" },
                     { text: "Auto-hosting", link: "/it/self-hosting/" },
+                    { text: "Video", link: YOUTUBE_URL },
                     { text: "App Vaultisse", link: APP_URL },
                 ],
                 sidebar: {

@@ -23,6 +23,7 @@ Todo lo que guardas vive en el volumen de la base de datos, así que las copias 
 | Vaultisse solo en tu ordenador o red doméstica | [Instalación](./installation) y para ahí |
 | Vaultisse accesible desde internet | [Instalación](./installation) y después [Proxy inverso y HTTPS](./reverse-proxy) |
 | Todos los ajustes explicados | [Referencia de configuración](./configuration) |
+| Una consola web para gestionar cuentas y ajustes | [Portal de administración](./admin-portal) |
 | Iniciar sesión con Authentik, Keycloak u otro proveedor de identidad | [Inicio de sesión único](./single-sign-on) |
 | Actualizar o hacer copias de seguridad | [Actualizaciones y copias de seguridad](./updating-and-backups) |
 | Algo no funciona | [Solución de problemas](./troubleshooting) |

@@ -36,6 +36,7 @@ El peu de pàgina, present a totes les pàgines, enllaça a la **Política de pr
 
 ## On anar ara
 
+- Preferiu veure-ho? El [canal de YouTube de Vaultisse](https://www.youtube.com/@Vaultisse/videos) té vídeos curts sobre com fer servir l'aplicació.
 - Ets nou/nova a l'aplicació? Comença per [Afegir llibres](./adding-books) per construir el teu catàleg.
 - Ja tens llibres al sistema? Consulta [Cercar a la biblioteca](./searching-the-library) i [Detalls del llibre i estoc](./book-details).
 - Vols configurar els préstecs? Llegeix [Clients i grups](./customers-and-groups) i [Préstecs i devolucions](./lending-and-returns).
