@@ -50,17 +50,17 @@ Un títol de llibre pot existir al teu catàleg amb **zero, un o diversos exempl
 - **Codi** — l'identificador únic imprès a l'etiqueta de codi de barres d'aquest exemplar.
 - **Ubicació** — on es troba aquest exemplar en concret (consulta [Ubicacions](./locations)).
 - **Estat**:
-  - 🔵 **Reservat** — actualment en préstec a un client. Només es pot triar si els [Préstecs](./settings#funcionalitats) estan activats al teu compte.
+  - 🔵 **En préstec** — actualment en préstec a un client o a un membre. Només es pot triar si els [Préstecs](./settings#funcionalitats) estan activats al teu compte.
   - 🟢 **Disponible** — al prestatge, a punt per ser agafat en préstec.
   - ⚪ **No disponible** — temporalment fora de circulació.
   - 🟠 **Malmès** — danyat i no es pot deixar en préstec.
-- **Reservat per** — el client o [membre de la biblioteca](./sharing-and-roles#deixar-un-llibre-a-un-membre-de-la-biblioteca) que té actualment aquest exemplar, mostrat només quan els Préstecs estan activats.
+- **Prestat a** (es mostra a l'estat) — el client o [membre de la biblioteca](./sharing-and-roles#deixar-un-llibre-a-un-membre-de-la-biblioteca) que té actualment aquest exemplar, mostrat només quan els Préstecs estan activats.
 
 > **Nota:** Afegir, editar i eliminar llibres i exemplars és cosa dels rols Normal i Admin. Els comptes Borrower i Només lectura veuen la pàgina en només lectura — consulta [Compartir una biblioteca i rols](./sharing-and-roles#rols).
 
 ## Afegir un exemplar
 
-Fes clic a **Afegir**, a sobre de la taula d'Estoc, tria un **estat** i una **ubicació**, i (si els Préstecs estan activats i el marques com a Reservat) selecciona quin **client** el té.
+Fes clic a **Afegir**, a sobre de la taula d'Estoc, tria un **estat** i una **ubicació**, i (si els Préstecs estan activats i el marques com a En préstec) selecciona quin **client** el té.
 
 ![El diàleg Afegir exemplar](/screenshots/add-stock-dialog.png)
 
@@ -77,7 +77,7 @@ Fes servir les accions de fila a la dreta de cada entrada d'estoc:
 - ✏️ **Edita** el seu estat, ubicació o client assignat.
 - 🗑️ **Elimina** l'exemplar (amb confirmació).
 
-> **Consell:** Per deixar un exemplar en préstec a algú, marca'n l'estat com a **Reservat** i tria un client aquí, o bé fes servir el flux de préstec des de la fila d'un client — consulta [Préstecs i devolucions](./lending-and-returns).
+> **Consell:** Per deixar un exemplar en préstec a algú, fes clic a **Presta** a l'exemplar, marca'n aquí l'estat com a **En préstec**, o presta'l des de la fila o el carnet d'un client — consulta [Préstecs i devolucions](./lending-and-returns).
 
 ## Fitxers digitals
 

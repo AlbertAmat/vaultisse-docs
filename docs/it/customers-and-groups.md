@@ -41,6 +41,36 @@ All'interno di un gruppo espanso, puoi spostare i clienti in due modi:
 
 Puoi anche rimuovere un singolo cliente da un gruppo con l'icona ✕ accanto al suo nome, il che lo riporta a **Nessun gruppo**.
 
+## Tessere della biblioteca {#tessere}
+
+Ogni cliente può avere una tessera con foto, nome, gruppo, data di iscrizione, fino a due righe personalizzate e un codice a barre che lo identifica.
+
+### Impostare la tessera
+
+Clicca su **Imposta tessera**. Compila i due campi facoltativi, ciascuno con etichetta e valore (per esempio *Scuola:* e il nome, o *Anno:* e *2026*), e scegli un'immagine di sfondo (PNG o JPG, fino a 4 MB). L'anteprima a destra si aggiorna mentre scrivi. Vale per tutte le tessere della biblioteca.
+
+![Impostazione della tessera: campi a sinistra e anteprima a destra](/screenshots/card-setup.png)
+
+### La tessera di un cliente
+
+Clicca sull'icona tessera della riga per aggiungere la **fotografia**, cambiare la data **Iscritto dal** e **Scarica tessera (PDF)** in formato carta, pronta da stampare.
+
+![La tessera di un cliente](/screenshots/customer-card.png)
+
+> **Suggerimento:** stampa una tessera e provala con il lettore o la fotocamera prima di stampare un'intera classe.
+
+> **Nota:** le biblioteche delle istituzioni pubbliche non possono salvare foto dei clienti, e le loro tessere non hanno lo spazio per la foto.
+
+Ai clienti già esistenti viene assegnata la data del primo prestito registrato.
+
+### Scansionare una tessera
+
+Clicca su **Scansiona tessera** e scansionala (con un lettore o la fotocamera) o digitane il codice. Vedrai cosa ha **attualmente in prestito** e lo **storico dei prestiti**. Scansiona l'etichetta di un libro per prestarglielo subito, o usa il pulsante di restituzione accanto a un prestito. In questo modo si possono prestare solo copie disponibili.
+
+![Una tessera scansionata, con i libri in prestito](/screenshots/scan-card.png)
+
+![Lo storico dei prestiti dello stesso cliente](/screenshots/scan-card-history.png)
+
 ## Prestare a un cliente
 
 Per vedere o gestire cosa ha attualmente in prestito un cliente, espandi la sua riga nella scheda **Clienti**. Per assegnare o restituire copie, vedi [Prestiti e restituzioni](./lending-and-returns).

@@ -48,6 +48,48 @@ Con il file compose fornito l'app raggiunge sempre il database come `db` sulla p
 | `MAX_SESSION_AGE_DAYS` | `30` | Il massimo che un accesso può durare, anche con attività costante. Dopo questo tempo bisogna accedere di nuovo. |
 | `DEMO_MODE` | `false` | Rende l'istanza di sola lettura per demo pubbliche: funzionano solo accesso e consultazione, e l'SSO è disattivato. |
 
+## Email {#email}
+
+L'email è facoltativa. Con `SMTP_HOST` e `SMTP_FROM` vuoti, Vaultisse non invia nulla.
+
+| Variabile | Predefinito | Cosa fa |
+|---|---|---|
+| `SMTP_HOST` | vuoto | Il server di posta. |
+| `SMTP_PORT` | `587` | La porta. |
+| `SMTP_SECURE` | `true` sulla porta 465, altrimenti `false` | TLS dall'inizio della connessione. |
+| `SMTP_REQUIRE_TLS` | `true` se c'è `SMTP_USER` | Non inviare se la connessione non può essere cifrata. |
+| `SMTP_USER` / `SMTP_PASSWORD` | vuoto | Credenziali dell'account di posta. |
+| `SMTP_FROM` | vuoto | Mittente, per esempio `Biblioteca <library@example.com>`. |
+
+I link nelle email puntano a `FRONT_END_URL`. Una configurazione incompleta impedisce l'avvio del server.
+
+Con l'email attiva:
+
+- **I nuovi account devono verificare l'indirizzo** prima di poter accedere. Il link dura 24 ore e la pagina di accesso permette di inviarlo di nuovo. Gli account già esistenti e quelli SSO risultano verificati.
+- Con `REGISTRATION_REQUIRES_APPROVAL=true` servono entrambe le cose.
+- **Il cambio di email** ha effetto quando il nuovo indirizzo lo conferma.
+- **Vengono inviati avvisi** quando cambia la password, si disattiva la verifica in due passaggi, si chiede un cambio di email, qualcuno chiede di entrare in una biblioteca e quando la richiesta è approvata o rifiutata. Le email sono in inglese.
+- Una registrazione mai verificata e con il link scaduto viene eliminata se qualcuno si registra con lo stesso nome utente o email.
+
+![Dopo la registrazione: controlla la posta](/screenshots/register-verify-email.png)
+
+![Accesso prima della verifica, con la possibilità di inviare di nuovo il link](/screenshots/login-unverified.png)
+
+![La pagina aperta dal link ricevuto via email](/screenshots/verify-email.png)
+
+## Account inattivi {#inactive-accounts}
+
+> **Attenzione:** questa funzione elimina gli account in modo permanente, comprese le biblioteche che appartengono solo a quell'account. Fai prima un backup.
+
+| Variabile | Predefinito | Cosa fa |
+|---|---|---|
+| `ACCOUNT_INACTIVITY_DAYS` | vuoto (non eliminare mai) | Elimina gli account inutilizzati da questo numero di giorni. |
+| `ACCOUNT_DELETION_NOTICE_DAYS` | vuoto (nessun avviso) | Invia un avviso con questo anticipo. Richiede l'email e deve essere inferiore al valore precedente. |
+
+Accedere, usare una sessione aperta o il catalogo OPDS conta come attività. Con l'avviso, nulla viene eliminato prima che sia trascorso quel periodo da un avviso accettato dal server di posta. Senza avviso, gli account già oltre il limite vengono eliminati al primo controllo, un minuto dopo l'avvio, e poi ogni giorno.
+
+Non vengono mai eliminati: account disabilitati o non verificati, membri con libri in prestito e l'unico amministratore di una biblioteca condivisa. Nulla viene eliminato in modalità demo o con `ALLOW_DEV_AUTH`.
+
 ## Single sign-on {#single-sign-on}
 
 Tutto questo è spiegato passo per passo in [Single sign-on](./single-sign-on).

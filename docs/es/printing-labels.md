@@ -15,6 +15,12 @@ Puedes poner en cola una etiqueta para imprimir en un par de lugares:
 - Desde la [tabla de Stock](./book-details) de un libro, haz clic en el icono de impresora en la fila de cualquier ejemplar para añadir solo esa etiqueta.
 - Al añadir un ejemplar nuevo, elige **Añadir e imprimir** para crearlo y poner en cola su etiqueta en un solo paso.
 
+## Etiquetas aún sin imprimir
+
+Abre la cola de impresión y haz clic en **Añadir etiquetas sin imprimir** para poner en cola todos los ejemplares de la biblioteca cuya etiqueta nunca se ha impreso. Se añaden de 200 en 200: imprime y vuelve a hacer clic para el resto. Al pulsar **Imprimir** se guarda la fecha de cada etiqueta del PDF, llegue o no después a una impresora.
+
+Las etiquetas se registran a partir de esta versión, así que al principio todos los ejemplares existentes cuentan como sin imprimir.
+
 ## Imprimir
 
 ![El diálogo de la cola de impresión, con una etiqueta lista para imprimir](/screenshots/print-queue-dialog.png)

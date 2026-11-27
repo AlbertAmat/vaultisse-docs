@@ -33,6 +33,7 @@ Choose your preferred **language** and **region** for the app's interface.
 ## Account & security
 
 - Update the **email address** associated with your account.
+- If your server [sends email](./self-hosting/configuration#email), a new address only replaces the old one after you open the confirmation link sent to it. Changing your password cancels a pending change.
 - Click **Change password** to set a new password.
 - Under **Two-factor authentication**, click **Enable** to require a code from an authenticator app when signing in: scan the QR code (or enter its key manually) with an app like Google Authenticator, Authy, or 1Password, then confirm with the 6-digit code it shows. You'll get a set of one-time **backup codes** — save them somewhere safe, since they're shown only once and let you sign in if you ever lose access to your authenticator app. Once set up, a badge shows it as **Enabled**; click **Disable** and confirm your password to turn it back off.
 

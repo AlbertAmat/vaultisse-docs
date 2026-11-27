@@ -82,13 +82,13 @@ A copy can be lent to one of two kinds of borrower:
 - A [**customer**](./customers-and-groups) — just a name you keep, with no account. Customers can be organized into groups.
 - A **vault member** — someone in your vault with the Borrower, Normal or Admin role (and an approved invitation). Members have no group.
 
-To lend a copy, open the book's [Stocks table](./book-details#adding-a-copy), set the copy to **Booked**, and pick the person under **Booked by**. The list shows your customers and your eligible members together. Only a **Normal** or **Admin** member can do this.
+To lend a copy, open the book's [Stocks table](./book-details#adding-a-copy), click **Lend** on the copy, and pick the person under **Lent to**. The list shows your customers and your eligible members together. Only a **Normal** or **Admin** member can do this.
 
 A few things to know:
 
-- The loan appears in the **Loans** page, the [loan report](./lending-and-returns#exporting-a-loan-report) and the book's **Booked by** column like any other, and the member sees it under **My loans**.
+- The loan appears in the **Loans** page, the [loan report](./lending-and-returns#exporting-a-loan-report) and the copy's status on the book page like any other, and the member sees it under **My loans**.
 - Names are never copied: if a member changes their name, or a customer is renamed, past and present loans show the new name.
-- Removing a member from the vault only removes them from the picker. Copies they already hold stay booked to them until returned, and their history is kept.
+- Removing a member from the vault only removes them from the picker. Copies they already hold stay on loan to them until returned, and their history is kept.
 - Deleting a member's **account** returns the copies they held to **Available** and deletes their loan history. Deleting a customer deletes theirs.
 - A member who is **Read-only**, **Pending** or **Rejected** doesn't appear in the picker.
 

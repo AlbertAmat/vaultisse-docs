@@ -15,6 +15,12 @@ Pots posar una etiqueta a la cua d'impressió des de diversos llocs:
 - Des de la [taula d'Estoc](./book-details) d'un llibre, fes clic a la icona d'impressora a la fila de qualsevol exemplar per afegir només aquesta etiqueta.
 - En afegir un exemplar nou, tria **Afegir i imprimir** per crear-lo i posar la seva etiqueta a la cua en un sol pas.
 
+## Etiquetes encara no impreses
+
+Obre la cua d'impressió i fes clic a **Afegeix les etiquetes no impreses** per posar a la cua tots els exemplars de la biblioteca amb l'etiqueta mai impresa. S'afegeixen de 200 en 200: imprimeix i torna a fer clic per a la resta. En prémer **Imprimir** es desa la data de cada etiqueta del PDF, arribi o no després a una impressora.
+
+Les etiquetes es registren a partir d'aquesta versió, així que al principi tots els exemplars existents compten com a no impresos.
+
 ## Imprimir
 
 ![El diàleg de la cua d'impressió, amb una etiqueta a punt per imprimir](/screenshots/print-queue-dialog.png)

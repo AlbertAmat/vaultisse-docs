@@ -6,20 +6,29 @@ Vaultisse fa el seguiment dels préstecs a nivell d'un **exemplar** físic concr
 
 ## Deixar un exemplar en préstec
 
-Es considera que un exemplar està en préstec quan el seu estat és **Reservat** i té un client assignat. Ho pots configurar de dues maneres:
+![Els exemplars d'un llibre, amb els botons Presta i Retornar](/screenshots/book-stocks-lend.png)
 
-- Des de la [taula d'Estoc](./book-details) del llibre, afegeix un exemplar nou (o edita'n un d'existent), marca'n l'estat com a **Reservat** i tria el client.
-- Des de la pàgina de [Clients](./customers-and-groups), fes servir la llista de llibres del propi client per afegir-li un exemplar directament.
+A la pàgina del llibre, cada exemplar **disponible** de la taula d'Estoc té un botó **Presta**.
 
-Mentre un exemplar està Reservat, apareix:
+1. Fes clic a **Presta** a l'exemplar que lliures.
+2. Tria la persona a **Prestat a** (escriu per cercar). Si l'exemplar encara no té ubicació, tria'n una.
+3. Fes clic a **Presta**.
 
-- A la pàgina del propi llibre, a la columna **Reservat per**.
-- A la fila desplegada del client, a la seva llista de llibres en préstec.
-- Al total de **Llibres reservats** al [Tauler de control](./dashboard).
+![El diàleg de préstec, amb una persona triada](/screenshots/lend-dialog.png)
+
+Un exemplar prestat mostra **Prestat a** seguit del nom, i un botó **Retornar** que el recupera amb un clic. Els botons els veu qui pot editar el catàleg, en biblioteques amb els **Préstecs** activats.
+
+També pots prestar des de la [fila d'un client o escanejant el seu carnet](./customers-and-groups#carnets), o editant l'exemplar i posant-ne l'estat a **En préstec** (abans *Reservat*).
+
+Mentre un exemplar està en préstec, apareix:
+
+- A la pàgina del llibre, al seu estat.
+- A la fila desplegada del client, a la llista de llibres en préstec.
+- Al total de **Llibres en préstec** del [Tauler de control](./dashboard).
 
 ## Deixar a un membre de la biblioteca
 
-Un exemplar també es pot deixar en préstec a un **membre de la biblioteca** — algú d'una biblioteca compartida amb el rol Borrower, Normal o Admin — en lloc de a un client. Obre l'exemplar a la taula d'Estoc del llibre, posa'l com a **Reservat** i tria la persona a **Reservat per**: la llista mostra junts els teus clients i els membres que poden agafar llibres. El membre el veurà aleshores a **Els meus préstecs**. Consulta [Compartir una biblioteca i rols](./sharing-and-roles#deixar-un-llibre-a-un-membre-de-la-biblioteca).
+Un exemplar també es pot deixar en préstec a un **membre de la biblioteca** — algú d'una biblioteca compartida amb el rol Borrower, Normal o Admin — en lloc de a un client. Fes clic a **Presta** a l'exemplar i tria la persona a **Prestat a**: la llista mostra junts els teus clients i els membres que poden agafar llibres. El membre el veurà aleshores a **Els meus préstecs**. Consulta [Compartir una biblioteca i rols](./sharing-and-roles#deixar-un-llibre-a-un-membre-de-la-biblioteca).
 
 ## Retornar llibres
 

@@ -50,17 +50,17 @@ Un título puede existir en tu catálogo con **cero, uno o varios ejemplares fí
 - **Código** — el identificador único impreso en la etiqueta de código de barras de ese ejemplar.
 - **Ubicación** — dónde se encuentra ese ejemplar en concreto (consulta [Ubicaciones](./locations)).
 - **Estado**:
-  - 🔵 **Reservado** — actualmente prestado a un cliente. Solo se ofrece si tienes [Préstamos](./settings#funciones) activado en tu cuenta.
+  - 🔵 **Prestado** — actualmente prestado a un cliente o a un miembro. Solo se ofrece si tienes [Préstamos](./settings#funciones) activado en tu cuenta.
   - 🟢 **Disponible** — en la estantería, listo para ser prestado.
   - ⚪ **No disponible** — temporalmente fuera de circulación.
   - 🟠 **Dañado** — dañado y no disponible para préstamo.
-- **Reservado por** — el cliente o [miembro de la biblioteca](./sharing-and-roles#prestar-un-libro-a-un-miembro-de-la-biblioteca) que tiene actualmente ese ejemplar, mostrado solo cuando Préstamos está activado.
+- **Prestado a** (se muestra en el estado) — el cliente o [miembro de la biblioteca](./sharing-and-roles#prestar-un-libro-a-un-miembro-de-la-biblioteca) que tiene actualmente ese ejemplar, mostrado solo cuando Préstamos está activado.
 
 > **Nota:** Añadir, editar y eliminar libros y ejemplares es cosa de los roles Normal y Admin. Las cuentas Borrower y Solo lectura ven la página en solo lectura — consulta [Compartir una biblioteca y roles](./sharing-and-roles#roles).
 
 ## Añadir un ejemplar
 
-Haz clic en **Añadir** encima de la tabla de Stock, elige un **estado** y una **ubicación**, y (si Préstamos está activado y lo marcas como Reservado) selecciona qué **cliente** lo tiene.
+Haz clic en **Añadir** encima de la tabla de Stock, elige un **estado** y una **ubicación**, y (si Préstamos está activado y lo marcas como Prestado) selecciona qué **cliente** lo tiene.
 
 ![El diálogo Añadir ejemplar de libro](/screenshots/add-stock-dialog.png)
 
@@ -77,7 +77,7 @@ Usa las acciones de fila a la derecha de cada entrada de stock:
 - ✏️ **Edita** su estado, ubicación o cliente asignado.
 - 🗑️ **Elimina** el ejemplar (con confirmación).
 
-> **Consejo:** Para prestar un ejemplar a alguien, puedes cambiar su estado a **Reservado** y elegir aquí un cliente, o usar el flujo de préstamo grupal desde la fila de un cliente — consulta [Préstamos y devoluciones](./lending-and-returns).
+> **Consejo:** Para prestar un ejemplar a alguien, haz clic en **Prestar** en el ejemplar, cambia aquí su estado a **Prestado**, o préstalo desde la fila o el carné de un cliente — consulta [Préstamos y devoluciones](./lending-and-returns).
 
 ## Archivos digitales
 

@@ -6,20 +6,29 @@ Vaultisse traccia i prestiti a livello di singola **copia** fisica, non del tito
 
 ## Prestare una copia
 
-Una copia è considerata prestata quando il suo stato è **Prenotato** e le è assegnato un cliente. Puoi impostarlo in due modi:
+![Le copie di un libro, con i pulsanti per prestare e restituire](/screenshots/book-stocks-lend.png)
 
-- Dalla [tabella delle Copie](./book-details) del libro, aggiungi una nuova copia (o modificane una esistente), imposta il suo stato su **Prenotato** e scegli il cliente.
-- Dalla pagina [Clienti](./customers-and-groups), usa l'elenco libri di un cliente per assegnargli direttamente una copia.
+Nella pagina del libro, ogni copia **disponibile** nella tabella delle Copie ha un pulsante **Presta**.
 
-Mentre una copia è Prenotata, compare:
+1. Clicca su **Presta** sulla copia che stai consegnando.
+2. Scegli la persona in **Prestato a** (scrivi per cercare). Se la copia non ha ancora un'ubicazione, scegline una.
+3. Clicca su **Presta**.
 
-- Nella pagina del libro stesso, nella colonna **Prenotato da**.
-- Nella riga espansa del cliente, nel suo elenco di libri presi in prestito.
-- Nel totale **Libri prenotati** sulla [Dashboard](./dashboard).
+![La finestra di prestito, con una persona scelta](/screenshots/lend-dialog.png)
+
+Una copia in prestito mostra **Prestato a** seguito dal nome, e un pulsante **Restituisci** che la fa rientrare con un clic. I pulsanti compaiono a chi può modificare il catalogo, nelle biblioteche con **Prestiti** attivo.
+
+Puoi prestare anche dalla [riga di un cliente o scansionando la sua tessera](./customers-and-groups#tessere), oppure modificando la copia e impostandone lo stato su **In prestito** (prima *Prenotato*).
+
+Mentre una copia è in prestito, compare:
+
+- Nella pagina del libro, nel suo stato.
+- Nella riga espansa del cliente, nell'elenco dei libri in prestito.
+- Nel totale **Libri in prestito** sulla [Dashboard](./dashboard).
 
 ## Prestare a un membro della biblioteca
 
-Una copia può essere prestata anche a un **membro della biblioteca** — qualcuno di una biblioteca condivisa con il ruolo Borrower, Normal o Admin — invece che a un cliente. Apri la copia nella tabella delle Copie del libro, impostala su **Prenotato** e scegli la persona in **Prenotato da**: l'elenco mostra insieme i tuoi clienti e i membri che possono prendere in prestito. Il membro la vedrà poi in **I miei prestiti**. Vedi [Condividere una biblioteca e ruoli](./sharing-and-roles#prestare-un-libro-a-un-membro-della-biblioteca).
+Una copia può essere prestata anche a un **membro della biblioteca** — qualcuno di una biblioteca condivisa con il ruolo Borrower, Normal o Admin — invece che a un cliente. Clicca su **Presta** sulla copia e scegli la persona in **Prestato a**: l'elenco mostra insieme i tuoi clienti e i membri che possono prendere in prestito. Il membro la vedrà poi in **I miei prestiti**. Vedi [Condividere una biblioteca e ruoli](./sharing-and-roles#prestare-un-libro-a-un-membro-della-biblioteca).
 
 ## Restituire i libri
 

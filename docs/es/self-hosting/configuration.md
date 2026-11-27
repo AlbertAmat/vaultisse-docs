@@ -48,6 +48,48 @@ Con el archivo compose incluido, la aplicación siempre llega a la base de datos
 | `MAX_SESSION_AGE_DAYS` | `30` | Lo máximo que puede durar una sesión, incluso con actividad constante. Pasado ese tiempo hay que iniciar sesión de nuevo. |
 | `DEMO_MODE` | `false` | Deja la instancia en solo lectura para demostraciones públicas: solo funcionan el inicio de sesión y la consulta, y el SSO se desactiva. |
 
+## Correo {#email}
+
+El correo es opcional. Con `SMTP_HOST` y `SMTP_FROM` vacíos, Vaultisse no envía nada.
+
+| Variable | Por defecto | Qué hace |
+|---|---|---|
+| `SMTP_HOST` | vacío | Tu servidor de correo. |
+| `SMTP_PORT` | `587` | Su puerto. |
+| `SMTP_SECURE` | `true` en el puerto 465, si no `false` | TLS desde el inicio de la conexión. |
+| `SMTP_REQUIRE_TLS` | `true` si hay `SMTP_USER` | No enviar si la conexión no se puede cifrar. |
+| `SMTP_USER` / `SMTP_PASSWORD` | vacío | Credenciales de la cuenta de correo. |
+| `SMTP_FROM` | vacío | Remitente, por ejemplo `Biblioteca <library@example.com>`. |
+
+Los enlaces de los correos apuntan a `FRONT_END_URL`. Una configuración a medias impide que el servidor arranque.
+
+Con el correo activado:
+
+- **Las cuentas nuevas deben verificar su dirección** antes de poder entrar. El enlace dura 24 horas y la página de inicio de sesión permite reenviarlo. Las cuentas ya existentes y las de SSO cuentan como verificadas.
+- Con `REGISTRATION_REQUIRES_APPROVAL=true` la cuenta necesita ambas cosas.
+- **El cambio de correo** se aplica cuando la nueva dirección lo confirma.
+- **Se envían avisos** al cambiar la contraseña, desactivar la verificación en dos pasos, pedir un cambio de correo, cuando alguien pide unirse a una biblioteca y cuando se aprueba o rechaza. Los correos están en inglés.
+- Un registro nunca verificado y con el enlace caducado se elimina si alguien se registra con el mismo usuario o correo.
+
+![Tras registrarse: revisa tu correo](/screenshots/register-verify-email.png)
+
+![Inicio de sesión antes de verificar, con la opción de reenviar el enlace](/screenshots/login-unverified.png)
+
+![La página que abre el enlace del correo](/screenshots/verify-email.png)
+
+## Cuentas inactivas {#inactive-accounts}
+
+> **Atención:** esto elimina cuentas de forma permanente, incluida cualquier biblioteca que solo pertenezca a esa cuenta. Haz una copia de seguridad antes.
+
+| Variable | Por defecto | Qué hace |
+|---|---|---|
+| `ACCOUNT_INACTIVITY_DAYS` | vacío (nunca borrar) | Elimina las cuentas sin uso durante estos días. |
+| `ACCOUNT_DELETION_NOTICE_DAYS` | vacío (sin aviso) | Envía un aviso con esta antelación. Necesita correo y debe ser menor que el valor anterior. |
+
+Iniciar sesión, usar una sesión abierta o el catálogo OPDS cuenta como actividad. Con aviso, nada se borra hasta que pasa ese plazo desde un aviso aceptado por el servidor de correo. Sin aviso, las cuentas que ya superan el límite se borran en la primera revisión, un minuto tras el arranque, y después a diario.
+
+Nunca se borran: cuentas desactivadas o sin verificar, miembros con libros prestados ni el único administrador de una biblioteca compartida. No se borra nada en modo demo ni con `ALLOW_DEV_AUTH`.
+
 ## Inicio de sesión único {#single-sign-on}
 
 Todo esto se explica paso a paso en [Inicio de sesión único](./single-sign-on).

@@ -82,13 +82,13 @@ Un exemplar es pot deixar en préstec a dos tipus de prestatari:
 - Un [**client**](./customers-and-groups) — només un nom que mantens tu, sense compte. Els clients es poden organitzar en grups.
 - Un **membre de la biblioteca** — algú de la teva biblioteca amb el rol Borrower, Normal o Admin (i una invitació aprovada). Els membres no tenen grup.
 
-Per deixar un exemplar, obre la [taula d'Estoc](./book-details#afegir-un-exemplar) del llibre, posa l'exemplar com a **Reservat** i tria la persona a **Reservat per**. La llista mostra junts els teus clients i els membres que poden agafar llibres. Només un membre **Normal** o **Admin** ho pot fer.
+Per deixar un exemplar, obre la [taula d'Estoc](./book-details#afegir-un-exemplar) del llibre, fes clic a **Presta** a l'exemplar i tria la persona a **Prestat a**. La llista mostra junts els teus clients i els membres que poden agafar llibres. Només un membre **Normal** o **Admin** ho pot fer.
 
 Convé saber que:
 
-- El préstec apareix a la pàgina de **Préstecs**, a l'[informe de préstecs](./lending-and-returns#exportar-un-informe-de-prestecs) i a la columna **Reservat per** del llibre com qualsevol altre, i el membre el veu a **Els meus préstecs**.
+- El préstec apareix a la pàgina de **Préstecs**, a l'[informe de préstecs](./lending-and-returns#exportar-un-informe-de-prestecs) i a l'estat de l'exemplar a la pàgina del llibre com qualsevol altre, i el membre el veu a **Els meus préstecs**.
 - Els noms mai es copien: si un membre canvia de nom, o es reanomena un client, els préstecs passats i actuals mostren el nom nou.
-- Eliminar un membre de la biblioteca només el treu del selector. Els exemplars que ja té continuen reservats al seu nom fins que es retornin, i el seu historial es conserva.
+- Eliminar un membre de la biblioteca només el treu del selector. Els exemplars que ja té continuen en préstec al seu nom fins que es retornin, i el seu historial es conserva.
 - Eliminar el **compte** d'un membre retorna a **Disponible** els exemplars que tenia i esborra el seu historial de préstecs. Eliminar un client esborra el seu.
 - Un membre **Només lectura**, **Pendent** o **Rebutjat** no apareix al selector.
 

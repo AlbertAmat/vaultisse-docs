@@ -41,6 +41,36 @@ Within an expanded group, you can move customers in two ways:
 
 You can also remove a single customer from a group with the ✕ icon next to their name, which sends them back to **No group**.
 
+## Library cards
+
+Each customer can have a library card with their photo, name, group, the date they joined, up to two lines of your own, and a barcode that identifies them.
+
+### Setting up the card
+
+Click **Card setup**. Fill in the two optional fields, each with a label and a value (for example *School:* and the school's name, or *Course year:* and *2026*), and pick a background image (PNG or JPG, up to 4 MB). The preview on the right updates as you type. These settings apply to every card in the library.
+
+![Card setup: fields on the left, a preview of the card on the right](/screenshots/card-setup.png)
+
+### One customer's card
+
+Click the card icon on a customer's row to add their **photo**, change the **Member since** date, and **Download card (PDF)** at credit-card size, ready to print.
+
+![A customer's library card](/screenshots/customer-card.png)
+
+> **Tip:** Print one card and test it with your scanner or camera before printing a whole class.
+
+> **Note:** Libraries run by a public institution can't store customer photos, and their cards have no photo area.
+
+Customers who existed before cards were introduced are dated from their first recorded loan.
+
+### Scanning a card
+
+Click **Scan card**, then scan the card (with a handheld scanner or the camera) or type its code. You see what the customer has **currently on loan** and their **loan history**. Scan a book's label in **Scan a book to lend it** to lend it to them straight away, or use **Return** next to a loan. Only available copies can be lent this way.
+
+![A scanned card, with the books currently on loan](/screenshots/scan-card.png)
+
+![The same customer's loan history](/screenshots/scan-card-history.png)
+
 ## Lending to a customer
 
 To see or manage what a customer currently has on loan, expand their row in the **Customers** tab. To assign or return copies, see [Lending & returns](./lending-and-returns).

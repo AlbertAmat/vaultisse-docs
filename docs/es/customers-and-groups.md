@@ -41,6 +41,36 @@ Dentro de un grupo expandido, puedes mover clientes de dos formas:
 
 También puedes quitar a un solo cliente de un grupo con el icono ✕ junto a su nombre, lo que lo devuelve a **Sin grupo**.
 
+## Carnés de biblioteca {#carnes}
+
+Cada cliente puede tener un carné con su foto, nombre, grupo, fecha de alta, hasta dos líneas propias y un código de barras que lo identifica.
+
+### Configurar el carné
+
+Haz clic en **Configurar carné**. Rellena los dos campos opcionales, cada uno con etiqueta y valor (por ejemplo *Escuela:* y su nombre, o *Curso:* y *2026*), y elige una imagen de fondo (PNG o JPG, hasta 4 MB). La vista previa de la derecha se actualiza al escribir. Se aplica a todos los carnés de la biblioteca.
+
+![Configuración del carné: campos a la izquierda y vista previa a la derecha](/screenshots/card-setup.png)
+
+### El carné de un cliente
+
+Haz clic en el icono de carné de la fila para añadir su **fotografía**, cambiar la fecha **Socio desde** y **Descargar carné (PDF)** en tamaño tarjeta, listo para imprimir.
+
+![El carné de un cliente](/screenshots/customer-card.png)
+
+> **Consejo:** Imprime un carné y pruébalo con tu lector o cámara antes de imprimir toda una clase.
+
+> **Nota:** Las bibliotecas de instituciones públicas no pueden guardar fotos de clientes, y sus carnés no tienen espacio para foto.
+
+A los clientes que ya existían se les pone la fecha de su primer préstamo registrado.
+
+### Escanear un carné
+
+Haz clic en **Escanear carné** y escanéalo (con un lector o la cámara) o escribe su código. Verás lo que tiene **prestado actualmente** y su **historial de préstamos**. Escanea la etiqueta de un libro para prestárselo al momento, o usa **Devolver** junto a un préstamo. Así solo se pueden prestar ejemplares disponibles.
+
+![Un carné escaneado, con los libros prestados](/screenshots/scan-card.png)
+
+![El historial de préstamos del mismo cliente](/screenshots/scan-card-history.png)
+
 ## Prestar libros a un cliente
 
 Para ver o gestionar lo que un cliente tiene actualmente en préstamo, expande su fila en la pestaña **Clientes**. Para asignar o devolver ejemplares, consulta [Préstamos y devoluciones](./lending-and-returns).

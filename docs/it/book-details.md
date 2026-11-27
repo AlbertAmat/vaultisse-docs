@@ -50,17 +50,17 @@ Un titolo può esistere nel tuo catalogo con **zero, una o più copie fisiche**.
 - **Codice** — l'identificativo univoco stampato sull'etichetta con codice a barre di quella copia.
 - **Ubicazione** — dove si trova quella specifica copia (vedi [Ubicazioni](./locations)).
 - **Stato**:
-  - 🔵 **Prenotato** — attualmente prestato a un cliente. Disponibile solo se sul tuo account è attivo [Prestiti](./settings#funzionalita).
+  - 🔵 **In prestito** — attualmente prestato a un cliente o a un membro. Disponibile solo se sul tuo account è attivo [Prestiti](./settings#funzionalita).
   - 🟢 **Disponibile** — sullo scaffale, pronto per essere preso in prestito.
   - ⚪ **Non disponibile** — temporaneamente fuori circolazione.
   - 🟠 **Danneggiato** — danneggiato e non prestabile.
-- **Prenotato da** — il cliente o [membro della biblioteca](./sharing-and-roles#prestare-un-libro-a-un-membro-della-biblioteca) che attualmente ha quella copia, mostrato solo quando Prestiti è attivo.
+- **Prestato a** (mostrato nello stato) — il cliente o [membro della biblioteca](./sharing-and-roles#prestare-un-libro-a-un-membro-della-biblioteca) che attualmente ha quella copia, mostrato solo quando Prestiti è attivo.
 
 > **Nota:** Aggiungere, modificare ed eliminare libri e copie è compito dei ruoli Normal e Admin. Gli account Borrower e Sola lettura vedono la pagina in sola lettura — vedi [Condividere una biblioteca e ruoli](./sharing-and-roles#ruoli).
 
 ## Aggiungere una copia
 
-Clicca su **Aggiungi** sopra la tabella delle Copie, scegli uno **stato** e un'**ubicazione**, e (se Prestiti è attivo e lo stai segnando come Prenotato) seleziona quale **cliente** lo ha.
+Clicca su **Aggiungi** sopra la tabella delle Copie, scegli uno **stato** e un'**ubicazione**, e (se Prestiti è attivo e lo stai segnando come In prestito) seleziona quale **cliente** lo ha.
 
 ![La finestra per aggiungere una copia](/screenshots/add-stock-dialog.png)
 
@@ -77,7 +77,7 @@ Usa le azioni della riga a destra di ogni voce di stock:
 - ✏️ **Modifica** il suo stato, ubicazione o cliente assegnato.
 - 🗑️ **Elimina** la copia (con conferma).
 
-> **Suggerimento:** per prestare una copia a qualcuno, imposta il suo stato su **Prenotato** e scegli qui un cliente, oppure usa il flusso di prestito di gruppo dalla riga di un cliente — vedi [Prestiti e restituzioni](./lending-and-returns).
+> **Suggerimento:** per prestare una copia a qualcuno, clicca su **Presta** sulla copia, imposta qui lo stato su **In prestito**, oppure prestala dalla riga o dalla tessera di un cliente — vedi [Prestiti e restituzioni](./lending-and-returns).
 
 ## File digitali del libro
 

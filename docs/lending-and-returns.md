@@ -6,20 +6,29 @@ Vaultisse tracks lending at the level of a single physical **copy**, not the boo
 
 ## Lending a copy
 
-A copy is considered lent out when its status is **Booked** and it has a customer assigned. You can set this up in two ways:
+![A book's copies, with Lend and Return buttons](/screenshots/book-stocks-lend.png)
 
-- From the book's [Stocks table](./book-details), add a new copy (or edit an existing one), set its status to **Booked**, and choose the customer.
-- From the [Customers](./customers-and-groups) page, use a customer's own book list to add a copy directly to them.
+On the book's page, every **available** copy in the Stocks table has a **Lend** button.
 
-While a copy is Booked, it shows up:
+1. Click **Lend** on the copy you're handing out.
+2. Pick the borrower under **Lent to** (start typing to search). If the copy has no location yet, choose one too.
+3. Click **Lend**.
 
-- On the book's own page, in the **Booked by** column.
+![The Lend dialog, with a borrower picked](/screenshots/lend-dialog.png)
+
+A copy that is out shows **Lent to** followed by the borrower's name, and a **Return** button that brings it back in one click. The buttons appear for people who can edit the catalog, in libraries with **Leasing** turned on.
+
+You can also lend from a [customer's row or by scanning their library card](./customers-and-groups#library-cards), or by editing the copy and setting its status to **On loan** (called *Booked* in earlier versions).
+
+While a copy is on loan, it shows up:
+
+- On the book's own page, in its status.
 - On the customer's expanded row, in their list of borrowed books.
-- In the **Booked books** total on the [Dashboard](./dashboard).
+- In the **Books on loan** total on the [Dashboard](./dashboard).
 
 ## Lending to a vault member
 
-A copy can also be lent to a **vault member** — someone in a shared library with the Borrower, Normal or Admin role — instead of a customer. Open the copy in the book's Stocks table, set it to **Booked**, and pick the person under **Booked by**: the list shows your customers and your eligible members together. The member then sees it under **My loans**. See [Sharing a library & roles](./sharing-and-roles#lending-a-book-to-a-vault-member).
+A copy can also be lent to a **vault member** — someone in a shared library with the Borrower, Normal or Admin role — instead of a customer. Click **Lend** on the copy and pick the person under **Lent to**: the list shows your customers and your eligible members together. The member then sees it under **My loans**. See [Sharing a library & roles](./sharing-and-roles#lending-a-book-to-a-vault-member).
 
 ## Returning books
 

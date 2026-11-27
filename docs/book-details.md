@@ -50,17 +50,17 @@ A book title can exist in your catalog with **zero, one, or many physical copies
 - **Code** — the unique identifier printed on that copy's barcode label.
 - **Location** — where that specific copy lives (see [Locations](./locations)).
 - **Status**:
-  - 🔵 **Booked** — currently lent out to a customer. Only offered if [Leasing](./settings#features) is turned on for your account.
+  - 🔵 **On loan** — currently lent out to a customer or a vault member. Only offered if [Leasing](./settings#features) is turned on for your account.
   - 🟢 **Available** — on the shelf, ready to be borrowed.
   - ⚪ **Not available** — temporarily out of circulation.
   - 🟠 **Damage** — damaged and not lendable.
-- **Booked by** — the customer or [vault member](./sharing-and-roles#lending-a-book-to-a-vault-member) currently holding that copy, shown only when Leasing is enabled.
+- **Lent to** (shown in the status) — the customer or [vault member](./sharing-and-roles#lending-a-book-to-a-vault-member) currently holding that copy, shown only when Leasing is enabled.
 
 > **Note:** Adding, editing and deleting books and copies is for the Normal and Admin roles. Borrower and Read-only accounts see the page read-only — see [Sharing a library & roles](./sharing-and-roles#roles).
 
 ## Adding a copy
 
-Click **Add** above the Stocks table, choose a **status** and a **location**, and (if Leasing is on and you're marking it as Booked) select which **customer** has it.
+Click **Add** above the Stocks table, choose a **status** and a **location**, and (if Leasing is on and you're marking it as On loan) select which **customer** has it.
 
 ![The Add book stock dialog](/screenshots/add-stock-dialog.png)
 
@@ -77,7 +77,7 @@ Use the row actions on the right of each stock entry:
 - ✏️ **Edit** its status, location, or assigned customer.
 - 🗑️ **Delete** the copy (with confirmation).
 
-> **Tip:** To lend a copy to someone, either set its status to **Booked** and pick a customer here, or use the group borrowing flow from a customer's row — see [Lending & returns](./lending-and-returns).
+> **Tip:** To lend a copy to someone, click **Lend** on the copy, set its status to **On loan** here, or lend from a customer's row or library card — see [Lending & returns](./lending-and-returns).
 
 ## Ebook files
 

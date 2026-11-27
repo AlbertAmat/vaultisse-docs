@@ -82,13 +82,13 @@ Una copia può essere prestata a due tipi di richiedente:
 - Un [**cliente**](./customers-and-groups) — solo un nome che tieni tu, senza account. I clienti si possono organizzare in gruppi.
 - Un **membro della biblioteca** — qualcuno della tua biblioteca con il ruolo Borrower, Normal o Admin (e un invito approvato). I membri non hanno un gruppo.
 
-Per prestare una copia, apri la [tabella delle Copie](./book-details#aggiungere-una-copia) del libro, imposta la copia su **Prenotato** e scegli la persona in **Prenotato da**. L'elenco mostra insieme i tuoi clienti e i membri che possono prendere in prestito. Solo un membro **Normal** o **Admin** può farlo.
+Per prestare una copia, apri la [tabella delle Copie](./book-details#aggiungere-una-copia) del libro, clicca su **Presta** sulla copia e scegli la persona in **Prestato a**. L'elenco mostra insieme i tuoi clienti e i membri che possono prendere in prestito. Solo un membro **Normal** o **Admin** può farlo.
 
 Da sapere:
 
-- Il prestito compare nella pagina **Prestiti**, nel [report dei prestiti](./lending-and-returns#esportare-un-report-dei-prestiti) e nella colonna **Prenotato da** del libro come qualsiasi altro, e il membro lo vede in **I miei prestiti**.
+- Il prestito compare nella pagina **Prestiti**, nel [report dei prestiti](./lending-and-returns#esportare-un-report-dei-prestiti) e nello stato della copia nella pagina del libro come qualsiasi altro, e il membro lo vede in **I miei prestiti**.
 - I nomi non vengono mai copiati: se un membro cambia nome, o un cliente viene rinominato, i prestiti passati e attuali mostrano il nome nuovo.
-- Rimuovere un membro dalla biblioteca lo toglie solo dal selettore. Le copie che ha già restano prenotate a suo nome finché non vengono restituite, e il suo storico viene conservato.
+- Rimuovere un membro dalla biblioteca lo toglie solo dal selettore. Le copie che ha già restano in prestito a suo nome finché non vengono restituite, e il suo storico viene conservato.
 - Eliminare l'**account** di un membro riporta su **Disponibile** le copie che aveva ed elimina il suo storico dei prestiti. Eliminare un cliente elimina il suo.
 - Un membro **Sola lettura**, **In attesa** o **Rifiutato** non compare nel selettore.
 

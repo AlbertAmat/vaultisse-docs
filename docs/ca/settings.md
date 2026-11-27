@@ -39,6 +39,8 @@ Tria el teu **idioma** i **regió** preferits per a la interfície de l'aplicaci
   ![El diàleg de configuració de l'autenticació de dos factors, amb un codi QR](/screenshots/2fa-setup-dialog.png)
 - Fes servir **Eliminar compte** si necessites eliminar el teu compte de manera permanent. Aquesta acció no es pot desfer, així que se't demanarà confirmació prèviament.
 
+Si el teu servidor [envia correu](./self-hosting/configuration#email), una adreça nova només substitueix l'anterior quan obres l'enllaç de confirmació que s'hi envia. Canviar la contrasenya cancel·la un canvi pendent.
+
 ## Sessions actives
 
 Cada dispositiu que té la sessió iniciada al teu compte actualment, amb el seu navegador/sistema operatiu, adreça IP i última activitat. El que estàs utilitzant ara mateix es marca com **Aquest dispositiu**. Fes clic a **Tanca la sessió** al costat de qualsevol per tancar-la immediatament — inclòs, si vols, el dispositiu actual.

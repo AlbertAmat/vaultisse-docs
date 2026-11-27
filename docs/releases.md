@@ -4,6 +4,17 @@ Everything that's shipped in Vaultisse, newest first. Vaultisse started life as 
 the rename happened during the [v1.1.0](#v1-1-0) release, and this page uses the current name
 throughout, even for changes that shipped before it.
 
+## v1.3.9 — not released yet {#v1-3-9}
+
+**Email, library cards and easier lending.**
+
+- **Email (optional).** With an SMTP server configured, new accounts verify their address before signing in, email changes are confirmed by the new address, and notifications are sent for account security and library join requests. See [Email](./self-hosting/configuration#email).
+- **Inactive account deletion (optional, off by default).** Accounts unused for a set number of days can be deleted, with an emailed warning first. See [Inactive accounts](./self-hosting/configuration#inactive-accounts).
+- **Lend and Return buttons** on each copy of a book. "Booked" is now called **On loan**, and "Booked by" is **Lent to**. See [Lending & returns](./lending-and-returns).
+- **Library cards** for customers, with photo, two custom fields, a background image and a barcode. Scan a card to see loans and history and to lend books. Public institutions can't store customer photos. See [Library cards](./customers-and-groups#library-cards).
+- **Unprinted labels.** The print queue can add every copy whose label was never printed. See [Printing labels](./printing-labels#labels-you-haven-t-printed-yet).
+- The database upgrade is applied automatically on start. **Back up first.** Existing copies all count as unprinted. If yours are already labelled, you can mark them with `UPDATE book_stocks SET label_printed_at = NOW() WHERE label_printed_at IS NULL;` (this affects every library on the server).
+
 ## v1.3.7-beta.1 — 2026-10-25 {#v1-3-7-beta-1}
 
 **Beta: access to a vault from SSO groups.** This is a test release for people who sign in with single sign-on.

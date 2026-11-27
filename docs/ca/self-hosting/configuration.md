@@ -48,6 +48,48 @@ Amb el fitxer compose inclòs, l'aplicació sempre arriba a la base de dades com
 | `MAX_SESSION_AGE_DAYS` | `30` | El màxim que pot durar una sessió, fins i tot amb activitat constant. Passat aquest temps cal tornar a iniciar sessió. |
 | `DEMO_MODE` | `false` | Deixa la instància en només lectura per a demostracions públiques: només funcionen l'inici de sessió i la consulta, i l'SSO es desactiva. |
 
+## Correu {#email}
+
+El correu és opcional. Amb `SMTP_HOST` i `SMTP_FROM` buits, Vaultisse no envia res.
+
+| Variable | Per defecte | Què fa |
+|---|---|---|
+| `SMTP_HOST` | buit | El servidor de correu. |
+| `SMTP_PORT` | `587` | El port. |
+| `SMTP_SECURE` | `true` al port 465, si no `false` | TLS des de l'inici de la connexió. |
+| `SMTP_REQUIRE_TLS` | `true` si hi ha `SMTP_USER` | No enviar si la connexió no es pot xifrar. |
+| `SMTP_USER` / `SMTP_PASSWORD` | buit | Credencials del compte de correu. |
+| `SMTP_FROM` | buit | Remitent, per exemple `Biblioteca <library@example.com>`. |
+
+Els enllaços dels correus apunten a `FRONT_END_URL`. Una configuració a mitges impedeix que el servidor arrenqui.
+
+Amb el correu activat:
+
+- **Els comptes nous han de verificar l'adreça** abans de poder entrar. L'enllaç dura 24 hores i la pàgina d'inici de sessió permet reenviar-lo. Els comptes que ja existien i els d'SSO compten com a verificats.
+- Amb `REGISTRATION_REQUIRES_APPROVAL=true` el compte necessita totes dues coses.
+- **El canvi de correu** s'aplica quan la nova adreça el confirma.
+- **S'envien avisos** en canviar la contrasenya, desactivar la verificació en dos passos, demanar un canvi de correu, quan algú demana unir-se a una biblioteca i quan s'aprova o es rebutja. Els correus són en anglès.
+- Un registre mai verificat i amb l'enllaç caducat s'elimina si algú es registra amb el mateix usuari o correu.
+
+![Després de registrar-se: revisa el correu](/screenshots/register-verify-email.png)
+
+![Inici de sessió abans de verificar, amb l'opció de reenviar l'enllaç](/screenshots/login-unverified.png)
+
+![La pàgina que obre l'enllaç del correu](/screenshots/verify-email.png)
+
+## Comptes inactius {#inactive-accounts}
+
+> **Atenció:** això elimina comptes de manera permanent, inclosa qualsevol biblioteca que només pertanyi a aquell compte. Fes abans una còpia de seguretat.
+
+| Variable | Per defecte | Què fa |
+|---|---|---|
+| `ACCOUNT_INACTIVITY_DAYS` | buit (no esborrar mai) | Elimina els comptes sense ús durant aquests dies. |
+| `ACCOUNT_DELETION_NOTICE_DAYS` | buit (sense avís) | Envia un avís amb aquesta antelació. Necessita correu i ha de ser menor que el valor anterior. |
+
+Iniciar sessió, fer servir una sessió oberta o el catàleg OPDS compta com a activitat. Amb avís, no s'esborra res fins que passa aquest termini des d'un avís acceptat pel servidor de correu. Sense avís, els comptes que ja superen el límit s'esborren a la primera revisió, un minut després d'arrencar, i després cada dia.
+
+No s'esborren mai: comptes desactivats o sense verificar, membres amb llibres en préstec ni l'únic administrador d'una biblioteca compartida. No s'esborra res en mode demo ni amb `ALLOW_DEV_AUTH`.
+
 ## Inici de sessió únic {#single-sign-on}
 
 Tot això s'explica pas a pas a [Inici de sessió únic](./single-sign-on).

@@ -39,6 +39,8 @@ Elige tu **idioma** y **región** preferidos para la interfaz de la aplicación.
   ![El diálogo de configuración de la autenticación de dos factores, con un código QR](/screenshots/2fa-setup-dialog.png)
 - Usa **Eliminar cuenta** si necesitas eliminar tu cuenta de forma permanente. Esta acción no se puede deshacer, así que se te pedirá confirmación antes.
 
+Si tu servidor [envía correo](./self-hosting/configuration#email), una dirección nueva solo sustituye a la anterior cuando abres el enlace de confirmación que se le envía. Cambiar la contraseña cancela un cambio pendiente.
+
 ## Sesiones activas
 
 Cada dispositivo con la sesión iniciada actualmente en tu cuenta, con su navegador/sistema operativo, dirección IP y última actividad. El que estás usando ahora mismo aparece marcado como **Este dispositivo**. Haz clic en **Cerrar sesión** junto a cualquiera de ellos para cerrarla de inmediato — incluido, si quieres, el dispositivo actual.

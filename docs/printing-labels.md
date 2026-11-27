@@ -15,6 +15,12 @@ You can queue a label for printing in a couple of places:
 - From a book's [Stocks table](./book-details), click the printer icon on any copy's row to add just that label.
 - When adding a new copy, choose **Add and print** to create it and queue its label in one step.
 
+## Labels you haven't printed yet
+
+Open the print queue and click **Add unprinted labels** to queue every copy in the library whose label has never been printed. They are added 200 at a time: print, then click again for the rest. Pressing **Print** records the date for each label in the PDF, whether or not it later reaches a printer.
+
+Labels are only tracked from this version on, so at first every existing copy counts as unprinted.
+
 ## Printing
 
 ![The printer queue dialog, with a label ready to print](/screenshots/print-queue-dialog.png)

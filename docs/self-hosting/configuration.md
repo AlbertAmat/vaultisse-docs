@@ -48,6 +48,48 @@ With the supplied compose file the app always reaches the database as `db` on po
 | `MAX_SESSION_AGE_DAYS` | `30` | The longest a login can last, even with constant activity. After this people must sign in again. |
 | `DEMO_MODE` | `false` | Makes the instance read-only for public demos: only sign-in and browsing work, and SSO is switched off. |
 
+## Email {#email}
+
+Email is optional. With `SMTP_HOST` and `SMTP_FROM` empty, Vaultisse sends nothing.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SMTP_HOST` | empty | Your mail server. |
+| `SMTP_PORT` | `587` | Its port. |
+| `SMTP_SECURE` | `true` on port 465, otherwise `false` | TLS from the start of the connection. |
+| `SMTP_REQUIRE_TLS` | `true` when `SMTP_USER` is set | Refuse to send unless the connection can be encrypted. |
+| `SMTP_USER` / `SMTP_PASSWORD` | empty | Mail account credentials. |
+| `SMTP_FROM` | empty | Sender, for example `Library <library@example.com>`. |
+
+Links in emails point at `FRONT_END_URL`. A half-filled setup stops the server at startup.
+
+With email on:
+
+- **New accounts must verify their address** before they can sign in. The link lasts 24 hours and the sign-in page can resend it. Accounts that already existed, and SSO accounts, count as verified.
+- With `REGISTRATION_REQUIRES_APPROVAL=true` an account needs both.
+- **Changing your email** takes effect after the new address confirms it.
+- **Notifications** are sent when a password changes, two-factor sign-in is turned off, an email change is requested, someone asks to join a library, and when that request is approved or rejected. Emails are in English.
+- A registration that was never verified and whose link expired is deleted if someone registers with the same username or email.
+
+![After registering: check your email](/screenshots/register-verify-email.png)
+
+![Signing in before verifying, with the option to resend the link](/screenshots/login-unverified.png)
+
+![The page the emailed link opens](/screenshots/verify-email.png)
+
+## Inactive accounts {#inactive-accounts}
+
+> **Warning:** this permanently deletes accounts, including any library only that account belongs to. Back up first.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `ACCOUNT_INACTIVITY_DAYS` | empty (never delete) | Delete accounts unused for this many days. |
+| `ACCOUNT_DELETION_NOTICE_DAYS` | empty (no warning) | Email a warning this many days ahead. Needs email, and must be smaller than the value above. |
+
+Signing in, using an open session or using the OPDS feed counts as activity. With a notice period, nothing is deleted until that long after a warning the mail server accepted. Without one, accounts already past the limit are deleted at the first check, a minute after startup, then daily.
+
+Never deleted: disabled or unverified accounts, members with books on loan, and the only admin of a shared library. Nothing is deleted in demo mode or with `ALLOW_DEV_AUTH`.
+
 ## Single sign-on
 
 All of these are explained, step by step, on [Single sign-on](./single-sign-on).

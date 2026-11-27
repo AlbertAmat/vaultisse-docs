@@ -82,13 +82,13 @@ Un ejemplar se puede prestar a dos tipos de prestatario:
 - Un [**cliente**](./customers-and-groups) — solo un nombre que tú mantienes, sin cuenta. Los clientes se pueden organizar en grupos.
 - Un **miembro de la biblioteca** — alguien de tu biblioteca con el rol Borrower, Normal o Admin (y una invitación aprobada). Los miembros no tienen grupo.
 
-Para prestar un ejemplar, abre la [tabla de Stock](./book-details#anadir-un-ejemplar) del libro, pon el ejemplar como **Reservado** y elige a la persona en **Reservado por**. La lista muestra juntos a tus clientes y a los miembros que pueden pedir prestado. Solo un miembro **Normal** o **Admin** puede hacerlo.
+Para prestar un ejemplar, abre la [tabla de Stock](./book-details#anadir-un-ejemplar) del libro, haz clic en **Prestar** en el ejemplar y elige a la persona en **Prestado a**. La lista muestra juntos a tus clientes y a los miembros que pueden pedir prestado. Solo un miembro **Normal** o **Admin** puede hacerlo.
 
 Conviene saber que:
 
-- El préstamo aparece en la página de **Préstamos**, en el [informe de préstamos](./lending-and-returns#exportar-un-informe-de-prestamos) y en la columna **Reservado por** del libro como cualquier otro, y el miembro lo ve en **Mis préstamos**.
+- El préstamo aparece en la página de **Préstamos**, en el [informe de préstamos](./lending-and-returns#exportar-un-informe-de-prestamos) y en el estado del ejemplar en la página del libro como cualquier otro, y el miembro lo ve en **Mis préstamos**.
 - Los nombres nunca se copian: si un miembro cambia de nombre, o se renombra a un cliente, los préstamos pasados y actuales muestran el nombre nuevo.
-- Quitar a un miembro de la biblioteca solo lo quita del selector. Los ejemplares que ya tiene siguen reservados a su nombre hasta que se devuelvan, y su historial se conserva.
+- Quitar a un miembro de la biblioteca solo lo quita del selector. Los ejemplares que ya tiene siguen prestados a su nombre hasta que se devuelvan, y su historial se conserva.
 - Eliminar la **cuenta** de un miembro devuelve a **Disponible** los ejemplares que tenía y borra su historial de préstamos. Eliminar a un cliente borra el suyo.
 - Un miembro **Solo lectura**, **Pendiente** o **Rechazado** no aparece en el selector.
 

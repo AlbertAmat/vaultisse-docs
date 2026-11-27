@@ -15,6 +15,12 @@ Puoi accodare un'etichetta per la stampa in un paio di posti:
 - Dalla [tabella delle Copie](./book-details) di un libro, clicca sull'icona della stampante sulla riga di una copia per aggiungere solo quell'etichetta.
 - Quando aggiungi una nuova copia, scegli **Aggiungi e stampa** per crearla e accodare la sua etichetta in un solo passaggio.
 
+## Etichette non ancora stampate
+
+Apri la coda di stampa e clicca su **Aggiungi etichette non stampate** per accodare tutte le copie della biblioteca la cui etichetta non è mai stata stampata. Vengono aggiunte 200 alla volta: stampa e clicca di nuovo per le altre. Premendo **Stampa** si registra la data di ogni etichetta del PDF, che poi arrivi o no a una stampante.
+
+Le etichette vengono tracciate da questa versione, quindi all'inizio tutte le copie esistenti risultano non stampate.
+
 ## Stampa
 
 ![La finestra della coda di stampa, con un'etichetta pronta per la stampa](/screenshots/print-queue-dialog.png)

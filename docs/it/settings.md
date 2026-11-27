@@ -39,6 +39,8 @@ Scegli la tua **lingua** e **regione** preferite per l'interfaccia dell'app.
   ![La finestra di configurazione dell'autenticazione a due fattori, con un codice QR](/screenshots/2fa-setup-dialog.png)
 - Usa **Elimina account** se hai bisogno di rimuovere definitivamente il tuo account. Questa azione non può essere annullata, quindi ti verrà chiesta prima una conferma.
 
+Se il tuo server [invia email](./self-hosting/configuration#email), un nuovo indirizzo sostituisce il precedente solo dopo che apri il link di conferma che riceve. Cambiare la password annulla una modifica in sospeso.
+
 ## Sessioni attive
 
 Ogni dispositivo attualmente connesso al tuo account, con il suo browser/sistema operativo, indirizzo IP e ultima attività. Quello che stai usando in questo momento è contrassegnato come **Questo dispositivo**. Clicca su **Disconnetti** accanto a uno qualsiasi per disconnetterlo immediatamente — incluso, se vuoi, questo stesso dispositivo.
