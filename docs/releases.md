@@ -4,6 +4,16 @@ Everything that's shipped in Vaultisse, newest first. Vaultisse started life as 
 the rename happened during the [v1.1.0](#v1-1-0) release, and this page uses the current name
 throughout, even for changes that shipped before it.
 
+## v1.3.10 — 2026-11-28 {#v1-3-10}
+
+**Fixes two-factor sign-in, and tidies the admin portal.** If you use two-factor authentication, update.
+
+- **Fixed: authenticator codes were refused** after the first sign-in with one, so only backup codes worked. This affected both the app and the admin portal. You don't need to set two-factor up again. If you are running low on backup codes: in the app, turn two-factor off and on under **Settings** to get new ones; for an admin account, see [Locked out](./self-hosting/admin-portal#locked-out), which resets the password and two-factor.
+- Codes typed or pasted with spaces, such as `123 456`, are accepted.
+- **Admin portal, login map:** the map background loads again. Your browser now tells OpenStreetMap the portal's address (not the page) when it asks for it.
+- **Admin portal, layout:** the menu scrolls on short screens, text and spacing are smaller, the Notifications page is grouped, each setting shows its variable name next to its label, and the vault actions stay on one line.
+- No database changes.
+
 ## v1.3.9 — 2026-11-28 {#v1-3-9}
 
 **An admin portal, email, library cards and easier lending.** New [video tutorials](https://www.youtube.com/@Vaultisse/videos) are on YouTube.
