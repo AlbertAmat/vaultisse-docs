@@ -35,4 +35,6 @@ Fes servir aquesta opció quan un llibre no tingui ISBN, o quan la cerca automà
 4. Opcionalment, tria una **ubicació** — ve preseleccionada amb la teva [ubicació per defecte](./locations#default-location) si n'has definit una; buida el camp per afegir el llibre sense cap exemplar.
 5. Fes clic a **Afegir**. Aniràs directament a la [pàgina de detalls](./book-details) del nou llibre per completar la resta — categoria, idioma, format, autors i exemplars físics.
 
+Si la biblioteca ja té un llibre amb aquest ISBN, Vaultisse t'avisa i no l'afegeix.
+
 Sigui quin sigui el mètode, un cop creat el llibre acabaràs a la seva pàgina de detalls, a punt per afegir estoc i imprimir etiquetes.

@@ -134,6 +134,13 @@ Se metti un reverse proxy davanti, può avere un suo limite di caricamento. Ngin
 |---|---|---|
 | `LOGGER_PATH` | `/app/logs` | Dove viene scritto il registro dentro il contenitore. Il volume `app-logs` lo conserva. Lascialo così. |
 | `DEBUG_LOGGING` | `false` | Registrazione dettagliata, con query del database e nomi di persone e record. Usala brevemente durante la risoluzione dei problemi, poi disattivala. |
+| `LOG_FORMAT` | `json` | Un oggetto JSON per riga. `text` ripristina le righe di testo di prima. |
+| `LOG_ACCESS` | `false` | Registrare anche le richieste riuscite, non solo gli errori. |
+| `LOG_MAX_SIZE_MB` | `50` | Iniziare un nuovo file al raggiungimento di questa dimensione. `0` non lo fa mai. |
+| `LOG_MAX_FILES` | `5` | Quanti file vecchi conservare. |
+| `LOG_FAILED_USERNAMES` | `true` | Annotare il nome utente digitato in un accesso fallito. `false` lo omette. |
+
+Il registro annota gli accessi e gli eventi di sicurezza, quindi contiene indirizzi IP e nomi utente: trattalo come dati personali. Per inviarlo a un sistema di monitoraggio della sicurezza come Wazuh ci sono regole già pronte, vedi [Registri e integrazione SIEM](https://github.com/AlbertAmat/vaultisse/blob/main/docs/LOGGING.md) (in inglese).
 
 ## Un file di partenza ragionevole {#a-sensible-starting-file}
 

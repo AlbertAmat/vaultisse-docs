@@ -84,3 +84,5 @@ docker compose logs -f app
 ```
 
 The same messages are written to `bookStorage.log` in the `app-logs` volume. Set `DEBUG_LOGGING=true` only while troubleshooting, it records names and SQL and should not stay on.
+
+If the app stops, the end of the log says why: a crash (`FATAL`, with details) or a stop signal (`Received SIGTERM`). If it was killed outright, for example when the server ran out of memory or lost power, the next start reports `ended without shutting down`.

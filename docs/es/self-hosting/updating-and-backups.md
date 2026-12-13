@@ -84,3 +84,5 @@ docker compose logs -f app
 ```
 
 Los mismos mensajes se escriben en `bookStorage.log`, en el volumen `app-logs`. Activa `DEBUG_LOGGING=true` solo mientras resuelves un problema: registra nombres y SQL y no debe quedarse activado.
+
+Si la aplicación se detiene, el final del registro dice por qué: un fallo (`FATAL`, con los detalles) o una señal de parada (`Received SIGTERM`). Si se cortó de golpe, por ejemplo porque el servidor se quedó sin memoria o sin corriente, el siguiente arranque indica `ended without shutting down`.

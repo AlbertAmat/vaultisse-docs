@@ -4,6 +4,25 @@ Everything that's shipped in Vaultisse, newest first. Vaultisse started life as 
 the rename happened during the [v1.1.0](#v1-1-0) release, and this page uses the current name
 throughout, even for changes that shipped before it.
 
+## v1.3.12 — 2026-12-13 {#v1-3-12}
+
+**More ways to sort and filter your library, and security logging.**
+
+- **Sort** by author last name, publication date, publisher, page count or category, as well as name and date added. See [Sorting and grouping](./searching-the-library#sorting-and-grouping).
+- **Filter** by author, language, format, location and publication year, and by **Read**, **Has ebook** and **Uncategorized**. See [Filtering](./searching-the-library#filtering).
+- **Fixed:** adding a book by hand with an ISBN the library already has now shows an error instead of failing silently.
+- **Fixed:** single sign-on with identity providers that send `iss` back at sign-in. Thanks to [@TimothyWright95](https://github.com/TimothyWright95).
+- **The server log is now JSON**, one object per line, records sign-ins and security events, and is rotated by size. If something of yours reads the old plain lines, set `LOG_FORMAT=text`. Ready-made [Wazuh](https://wazuh.com) rules are included. See [Logging](./self-hosting/configuration#logging).
+- The database upgrade is applied automatically on start. **Back up first.**
+
+## v1.3.11 — 2026-11-29 {#v1-3-11}
+
+**The log now says why the server stopped.**
+
+- Crashes and stop signals are written to the log, and a run that was killed (out of memory, power loss) is reported at the next start. See [Logs](./self-hosting/updating-and-backups#logs).
+- A dropped database connection no longer crashes the server.
+- No database changes.
+
 ## v1.3.10 — 2026-11-28 {#v1-3-10}
 
 **Fixes two-factor sign-in, and tidies the admin portal.** If you use two-factor authentication, update.

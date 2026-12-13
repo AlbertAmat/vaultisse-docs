@@ -11,6 +11,8 @@ function sidebarItems(items: [title: string, slug: string][]): DefaultTheme.Side
 
 // Version, newest first - matches the `{#slug}` anchor on each heading in docs/releases.md.
 const RELEASES: [version: string, slug: string][] = [
+    ["v1.3.12", "v1-3-12"],
+    ["v1.3.11", "v1-3-11"],
     ["v1.3.10", "v1-3-10"],
     ["v1.3.9", "v1-3-9"],
     ["v1.3.8", "v1-3-8"],

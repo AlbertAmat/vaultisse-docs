@@ -35,4 +35,6 @@ Use this when a book has no ISBN, or the automatic lookup couldn't find it.
 4. Optionally choose a **location** — it's pre-filled with your [default location](./locations#default-location) if you've set one; clear it to add the book without a physical copy.
 5. Click **Add**. You'll be taken straight to the new book's [detail page](./book-details) to fill in the rest — category, language, format, authors, and physical copies.
 
+If the library already has a book with that ISBN, Vaultisse says so and doesn't add it.
+
 Either way, once a book is created you'll land on its detail page, ready to add stock and print labels.

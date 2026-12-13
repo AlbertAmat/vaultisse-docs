@@ -134,6 +134,13 @@ If you put a reverse proxy in front, it may have its own upload limit too. Nginx
 |---|---|---|
 | `LOGGER_PATH` | `/app/logs` | Where the log is written inside the container. The `app-logs` volume keeps it. Leave it. |
 | `DEBUG_LOGGING` | `false` | Detailed logging, including database queries and names of people and records. Use it briefly while troubleshooting, then turn it off. |
+| `LOG_FORMAT` | `json` | One JSON object per line. `text` brings back the older plain lines. |
+| `LOG_ACCESS` | `false` | Also log successful requests, not only errors. |
+| `LOG_MAX_SIZE_MB` | `50` | Start a new log file at this size. `0` never does. |
+| `LOG_MAX_FILES` | `5` | How many old log files to keep. |
+| `LOG_FAILED_USERNAMES` | `true` | Write the username typed into a failed sign-in. `false` leaves it out. |
+
+The log records sign-ins and security events, so it holds IP addresses and usernames: treat it as personal data. To send it to a security monitoring system such as Wazuh, ready-made rules are included, see [Logging and SIEM integration](https://github.com/AlbertAmat/vaultisse/blob/main/docs/LOGGING.md).
 
 ## A sensible starting file
 

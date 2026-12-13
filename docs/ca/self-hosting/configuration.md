@@ -134,6 +134,13 @@ Si poseu un servidor intermediari invers davant, pot tenir el seu propi límit d
 |---|---|---|
 | `LOGGER_PATH` | `/app/logs` | On s'escriu el registre dins del contenidor. El volum `app-logs` el conserva. Deixeu-ho. |
 | `DEBUG_LOGGING` | `false` | Registre detallat, amb consultes a la base de dades i noms de persones i registres. Feu-lo servir breument en resoldre problemes i després desactiveu-lo. |
+| `LOG_FORMAT` | `json` | Un objecte JSON per línia. `text` recupera les línies de text d'abans. |
+| `LOG_ACCESS` | `false` | Registrar també les peticions correctes, no només els errors. |
+| `LOG_MAX_SIZE_MB` | `50` | Començar un fitxer nou en arribar a aquesta mida. `0` no ho fa mai. |
+| `LOG_MAX_FILES` | `5` | Quants fitxers antics es conserven. |
+| `LOG_FAILED_USERNAMES` | `true` | Anotar el nom d'usuari escrit en un inici de sessió fallit. `false` l'omet. |
+
+El registre anota els inicis de sessió i els esdeveniments de seguretat, de manera que conté adreces IP i noms d'usuari: tracteu-lo com a dades personals. Per enviar-lo a un sistema de monitoratge de seguretat com Wazuh hi ha regles a punt, vegeu [Registres i integració amb SIEM](https://github.com/AlbertAmat/vaultisse/blob/main/docs/LOGGING.md) (en anglès).
 
 ## Un fitxer de partida raonable {#a-sensible-starting-file}
 

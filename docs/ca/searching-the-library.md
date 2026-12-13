@@ -10,7 +10,17 @@ Fes servir el quadre de cerca de la part superior de la pantalla en qualsevol mo
 
 ## Ordenar i agrupar
 
-A la dreta dels resultats, el desplegable **Ordenar per** ordena la graella per nom (A-Z o Z-A) o per data d'incorporació (més recent o més antiga primer).
+A la dreta dels resultats, el desplegable **Ordenar per** ordena la graella. Pots ordenar per:
+
+- **Nom** (A-Z o Z-A)
+- **Data d'incorporació** (més recents o més antics primer)
+- **Cognom de l'autor** (A-Z o Z-A)
+- **Data de publicació** (més recents o més antics primer)
+- **Editorial** (A-Z o Z-A)
+- **Nombre de pàgines** (menys o més primer)
+- **Categoria** (A-Z o Z-A)
+
+Els llibres que no tenen la dada per la qual ordenes van al final. Com a cognom de l'autor es pren l'última paraula del nom, o el que hi ha abans de la coma a `Cognom, Nom`, així que els cognoms compostos poden no quedar on esperes. Un llibre amb diversos autors es col·loca pel primer dels seus cognoms en ordre alfabètic.
 
 ![El desplegable d'ordenació obert sobre la graella de llibres](/screenshots/library-sort-menu.png)
 
@@ -31,10 +41,14 @@ Fes clic a la icona d'embut dins del quadre de cerca, des de qualsevol lloc de l
 - **En préstec** — llibres amb almenys un exemplar actualment prestat.
 - **Recents** — llibres afegits recentment.
 - **Per llegir** / **Llegint ara** / **Llegit** — filtra pel teu [estat de lectura](./book-details#estat-de-lectura) personal.
+- **Amb llibre electrònic** — llibres amb almenys un fitxer de llibre electrònic adjunt.
+- **Sense categoria** — llibres que no tenen categoria.
 - **Categoria** — redueix la llista a una sola categoria.
+- **Autor**, **Idioma**, **Format** i **Ubicació** — tria'n un de cada. La ubicació mostra els llibres amb almenys un exemplar allà.
+- **Any de publicació** — **Des de l'any** i **Fins a l'any**. Pots omplir-ne un o tots dos.
 - **Data de pujada** — un interval de dates **Des de**/**Fins a** sobre quan es va afegir el llibre al teu catàleg; fes clic a **Aplicar** per fer-lo servir, o a **Esborrar** per eliminar-lo.
 
-Si obres el menú de filtres des de qualsevol altra pàgina (no només la Biblioteca), et porta a la pàgina Biblioteca amb la teva selecció ja aplicada. Els filtres actius, la categoria i l'interval de dates apareixen tots com a xips sota la barra d'eines — fes clic a la **×** d'un xip per eliminar-lo individualment.
+Si obres el menú de filtres des de qualsevol altra pàgina (no només la Biblioteca), et porta a la pàgina Biblioteca amb la teva selecció ja aplicada. Els filtres actius, la categoria, l'autor, l'idioma, el format, la ubicació, els anys de publicació i l'interval de dates apareixen tots com a xips sota la barra d'eines — fes clic a la **×** d'un xip per eliminar-lo individualment.
 
 ## Afegir un llibre des d'aquí
 

@@ -35,4 +35,6 @@ Usa esta opción cuando un libro no tenga ISBN, o la búsqueda automática no lo
 4. Opcionalmente, elige una **ubicación** — viene preseleccionada con tu [ubicación por defecto](./locations#default-location) si has definido una; vacíala para añadir el libro sin ningún ejemplar.
 5. Haz clic en **Añadir**. Se te llevará directamente a la [página de detalle](./book-details) del nuevo libro para completar el resto — categoría, idioma, formato, autores y ejemplares físicos.
 
+Si la biblioteca ya tiene un libro con ese ISBN, Vaultisse te avisa y no lo añade.
+
 En cualquiera de los dos casos, una vez creado el libro llegarás a su página de detalle, lista para añadir stock e imprimir etiquetas.
